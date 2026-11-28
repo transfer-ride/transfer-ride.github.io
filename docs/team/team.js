@@ -2146,10 +2146,74 @@
           .catch(function (e) { b.disabled = false; toast(e.message); });
       }; });
       rpc("team_receipt_image", { p_token: token, p_id: id }).then(function (src) {
-        if (src && /^data:image\//.test(src)) s.querySelector("#rimg").innerHTML = '<img src="' + src + '" alt="" style="max-width:100%;max-height:420px;border-radius:12px">';
+        if (src && /^data:image\//.test(src)) {
+          var box = s.querySelector("#rimg");
+          box.innerHTML = '<button type="button" data-zoom style="all:unset;cursor:zoom-in;display:block;width:100%"><img src="' + src + '" alt="" style="max-width:100%;max-height:420px;border-radius:12px"><span class="muted small" style="display:block;margin-top:6px">🔍 ' +
+            esc(lang === "de" ? "Antippen: ganzer Bildschirm, mit zwei Fingern zoomen" : lang === "el" ? "Πάτα για πλήρη οθόνη, ζουμ με δύο δάχτυλα" : "Tap for full screen, zoom with two fingers") + "</span></button>";
+          box.querySelector("[data-zoom]").onclick = function () { imgViewer(src); };
+        }
         else s.querySelector("#rimg").innerHTML = '<span class="muted small">🔒 ' + esc(t("photo_gone")) + "</span>";
       }).catch(function () {});
     });
+  }
+  // A receipt photo / PDF page full screen: pinch or double-tap to zoom, drag to move, ✕ or Back key to close.
+  // A tall PDF (pages under each other) starts at full width from the top, a photo starts whole.
+  // Demo only: a made-up supermarket receipt drawn on the phone, so the picture view can be tried without real data.
+  function demoBon() {
+    var c = document.createElement("canvas"); c.width = 600; c.height = 1400; var g = c.getContext("2d");
+    g.fillStyle = "#fff"; g.fillRect(0, 0, 600, 1400); g.fillStyle = "#111"; g.font = "bold 40px monospace"; g.fillText("MUSTERMARKT", 150, 90);
+    g.font = "24px monospace"; ["Beispielstr. 1, 70000 Stuttgart", "", "Datum 28.11.2026  12:34", "", "Kuechenrolle 4x      3,49 A", "Glasreiniger         2,29 A", "Schokolade           1,49 B", "",
+      "SUMME EUR            7,27", "", "A 19%  netto 4,86  MwSt 0,92", "B  7%  netto 1,39  MwSt 0,10", "", "Karte  ****1234", "", "Danke fuer Ihren Einkauf"].forEach(function (x, i) { g.fillText(x, 40, 170 + i * 44); });
+    return c.toDataURL("image/jpeg", 0.85);
+  }
+  function imgViewer(src) {
+    var close = el('<button type="button" aria-label="' + esc(lang === "de" ? "Schließen" : lang === "el" ? "Κλείσιμο" : "Close") + '" style="position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#111;font-size:24px;line-height:48px;z-index:2;box-shadow:0 2px 10px rgba(0,0,0,.4)">✕</button>');
+    var v = el('<div role="dialog" aria-modal="true" style="position:fixed;inset:0;z-index:70;background:#0b0f0d;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none"><img alt="" draggable="false" style="position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;will-change:transform"></div>');
+    var im = v.querySelector("img"); v.appendChild(close); document.body.appendChild(v);
+    var W = 0, H = 0, w = 1, h = 1, s0 = 1, sc = 1, tx = 0, ty = 0, pts = {}, last = null, pinch = null, tapAt = 0, moved = false;
+    function clamp() {
+      var iw = w * sc, ih = h * sc;
+      tx = iw <= W ? (W - iw) / 2 : Math.min(0, Math.max(W - iw, tx));
+      ty = ih <= H ? (H - ih) / 2 : Math.min(0, Math.max(H - ih, ty));
+      im.style.transform = "translate(" + tx + "px," + ty + "px) scale(" + sc + ")";
+    }
+    function zoomAt(ns, cx, cy) { ns = Math.max(s0 * 0.9, Math.min(s0 * 8, ns)); tx = cx - (cx - tx) * ns / sc; ty = cy - (cy - ty) * ns / sc; sc = ns; clamp(); }
+    function fit() {
+      W = v.clientWidth; H = v.clientHeight; w = im.naturalWidth || 1; h = im.naturalHeight || 1;
+      var whole = Math.min(W / w, H / h), wide = W / w;
+      s0 = h * wide > H * 1.4 ? wide : whole; sc = s0; tx = 0; ty = 0; clamp();
+    }
+    function shut() { window.removeEventListener("resize", fit); window.removeEventListener("popstate", onBack); document.removeEventListener("keydown", onKey); v.remove(); }
+    function onBack() { shut(); }
+    function onKey(e) { if (e.key === "Escape") { e.preventDefault(); history.back(); } }
+    // Android Back closes the picture (not the sheet underneath).
+    try { history.pushState({ viewer: 1 }, ""); } catch (e) {}
+    window.addEventListener("popstate", onBack); window.addEventListener("resize", fit); document.addEventListener("keydown", onKey);
+    close.onclick = function (e) { e.stopPropagation(); history.back(); };
+    close.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+    im.onload = fit; im.src = src;
+    v.addEventListener("pointerdown", function (e) {
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY }; var k = Object.keys(pts);
+      if (k.length === 1) { last = { x: e.clientX, y: e.clientY }; moved = false; }
+      if (k.length === 2) { var a = pts[k[0]], b = pts[k[1]]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, s: sc }; moved = true; }
+      try { v.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    v.addEventListener("pointermove", function (e) {
+      if (!pts[e.pointerId]) return; pts[e.pointerId] = { x: e.clientX, y: e.clientY }; var k = Object.keys(pts);
+      if (k.length >= 2 && pinch) { var a = pts[k[0]], b = pts[k[1]]; zoomAt(pinch.s * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d, (a.x + b.x) / 2, (a.y + b.y) / 2); }
+      else if (k.length === 1 && last) { var dx = e.clientX - last.x, dy = e.clientY - last.y; if (Math.abs(dx) + Math.abs(dy) > 3) moved = true; tx += dx; ty += dy; last = { x: e.clientX, y: e.clientY }; clamp(); }
+    });
+    function up(e) {
+      delete pts[e.pointerId]; var k = Object.keys(pts);
+      if (k.length < 2) pinch = null;
+      if (k.length === 1) last = { x: pts[k[0]].x, y: pts[k[0]].y };
+      if (!k.length && e.type === "pointerup" && !moved) {
+        var now = Date.now();
+        if (now - tapAt < 320) { tapAt = 0; zoomAt(sc > s0 * 1.2 ? s0 : s0 * 2.5, e.clientX, e.clientY); } else tapAt = now;
+      }
+    }
+    v.addEventListener("pointerup", up); v.addEventListener("pointercancel", up);
+    v.addEventListener("wheel", function (e) { e.preventDefault(); zoomAt(sc * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX, e.clientY); }, { passive: false });
   }
   function docSheet(id) {
     var d = posts().filter(function (x) { return String(x.id) === String(id); })[0]; if (!d) return;
@@ -2256,7 +2320,7 @@
         if (fn === "team_task_add") { demoReceipts.tasks.unshift({ key: "own-" + Date.now(), kind: "todo", who: "owner", status: "open", due: a.p_due, created_at: d(0), title: { de: a.p_title, en: a.p_title, el: a.p_title } }); return ok(demoReceipts); }
         if (fn === "team_task_answer") { demoReceipts.tasks.forEach(function (x) { if (x.key === a.p_task) { x.answer = a.p_answer; if (a.p_answer === "done") x.status = "done"; if (a.p_answer === "not_business") x.status = "dropped"; if (a.p_answer === "uploaded") x.who = "agent"; } }); return ok(demoReceipts); }
         if (fn === "team_receipt_add") { var dup = demoReceipts.list.some(function (x) { return x.sha === a.p_sha; }); demoReceipts.list.unshift({ id: demoReceipts.list.length + 10, at: new Date().toISOString(), paid: a.p_paid, note: a.p_note, status: dup ? "duplicate" : "new", hint: a.p_hint, data: {}, sha: a.p_sha }); return ok({ duplicate: dup, duplicate_at: new Date().toISOString(), receipts: demoReceipts }); }
-        if (fn === "team_receipt_image") return ok(null);
+        if (fn === "team_receipt_image") return ok(demoBon());
         if (fn === "team_receipt_approve") { demoReceipts.list.forEach(function (x) { if (x.id === a.p_id) { x.data.approve = a.p_ok ? "yes" : "no"; if (!a.p_ok) x.status = "rejected"; } }); demoReceipts.to_confirm = Math.max(0, demoReceipts.to_confirm - 1); return ok(demoReceipts); }
         if (fn === "team_receipt_confirm") { demoReceipts.list.forEach(function (x) { if (x.id === a.p_id) { x.paid = a.p_paid; x.data.confirm = "done"; } }); demoReceipts.to_confirm = 0; if (a.p_paid !== "company") demoReceipts.owed += 14.9; return ok(demoReceipts); }
         if (fn === "team_prefs") { home.prefs = a.p_prefs; return ok(JSON.parse(JSON.stringify(home))); }
