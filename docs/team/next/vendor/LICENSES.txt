@@ -1,0 +1,34 @@
+Bundled license information:
+
+@ui5/webcomponents-base/dist/sap/base/strings/toHex.js:
+@ui5/webcomponents-base/dist/sap/base/security/encodeXML.js:
+  /*!
+   * OpenUI5
+   * (c) Copyright 2026 SAP SE or an SAP affiliate company.
+   * Licensed under the Apache License, Version 2.0 - see LICENSE.txt.
+   */
+@ui5/webcomponents-localization/dist/sap/base/i18n/date/TimezoneUtils.js:
+@ui5/webcomponents-localization/dist/sap/ui/core/format/TimezoneUtil.js:
+@ui5/webcomponents-localization/dist/sap/ui/core/date/UI5Date.js:
+@ui5/webcomponents-localization/dist/sap/base/i18n/date/_EnumHelper.js:
+@ui5/webcomponents-localization/dist/sap/base/i18n/date/CalendarWeekNumbering.js:
+@ui5/webcomponents-localization/dist/sap/base/assert.js:
+@ui5/webcomponents-localization/dist/sap/base/util/array/uniqueSort.js:
+@ui5/webcomponents-localization/dist/sap/ui/base/Metadata.js:
+@ui5/webcomponents-localization/dist/sap/base/i18n/LanguageTag.js:
+@ui5/webcomponents-localization/dist/sap/ui/core/Locale.js:
+@ui5/webcomponents-localization/dist/sap/base/i18n/date/CalendarType.js:
+@ui5/webcomponents-localization/dist/sap/base/util/isPlainObject.js:
+@ui5/webcomponents-localization/dist/sap/base/util/_merge.js:
+@ui5/webcomponents-localization/dist/sap/base/util/extend.js:
+@ui5/webcomponents-localization/dist/sap/ui/core/LocaleData.js:
+@ui5/webcomponents-localization/dist/sap/ui/core/date/CalendarUtils.js:
+@ui5/webcomponents-localization/dist/sap/ui/core/date/UniversalDate.js:
+@ui5/webcomponents-localization/dist/sap/base/strings/formatMessage.js:
+@ui5/webcomponents-localization/dist/sap/base/util/deepEqual.js:
+@ui5/webcomponents-localization/dist/sap/ui/core/format/FormatUtils.js:
+@ui5/webcomponents-localization/dist/sap/ui/core/format/DateFormat.js:
+@ui5/webcomponents-localization/dist/sap/ui/core/date/Gregorian.js:
+@ui5/webcomponents-localization/dist/sap/ui/core/format/NumberFormat.js:
+@ui5/webcomponents-localization/dist/sap/ui/base/Object.js:
+  //!oObject[sMethodName] for 'lazy' loading interface methods ;-)
