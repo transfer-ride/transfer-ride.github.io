@@ -268,11 +268,13 @@
   // Lisa's chat always open on the right half, split on the hinge. Phones in landscape stay one pane.
   var WIDE = window.matchMedia ? window.matchMedia("(min-width: 700px) and (min-height: 500px)") : { matches: false };
   function wide() { return !!WIDE.matches; }
+  var sideChat = false;
+  function syncSide() { document.documentElement.classList.toggle("has-side", wide() && (!!sheet || !!document.querySelector(".rpane"))); }
   function setWide() { document.documentElement.classList.toggle("wide", wide()); }
   setWide();
   (function () {
     var onChange = function () {
-      setWide(); clearInterval(chatTimer); chatTimer = null;
+      setWide(); clearInterval(chatTimer); chatTimer = null; syncSide();
       if (token && data && !document.querySelector(".pin")) { if (tab === "chat" && wide()) tab = "home"; render(); }
     };
     if (WIDE.addEventListener) WIDE.addEventListener("change", onChange); else if (WIDE.addListener) WIDE.addListener(onChange);
@@ -654,20 +656,19 @@
     var two = wide(), keep = two ? app.querySelector(".rpane #box") : null, draft = keep ? keep.value : "";
     if (!two) { clearInterval(chatTimer); chatTimer = null; }
     var body = { home: homeScreen, plan: planScreen, menu: menuScreen, receipts: receiptsScreen, requests: requestsScreen, profile: profileScreen, search: searchScreen, team: teamScreen, bills: billsScreen, reports: reportsScreen, tasks: tasksScreen, cars: carsScreen, inbox: inboxScreen, bonus: bonusScreen, slots: slotsScreen }[tab] || homeScreen;
-    if (two && tab === "chat") { tab = "home"; body = homeScreen; }
+    if (two && tab === "chat") { tab = "home"; body = homeScreen; sideChat = true; }
     var board = two && tab === "team" && isOwner();
-    if (board) {
-      body = teamBoard;
-      if (!tmSel && tmList && tmList.length) { var first = tmList.filter(function (x) { return (x.requests_open || 0) + (x.receipts_open || 0) + (x.docs_soon || 0); })[0] || tmList[0]; tmSel = first.id; tmPerson = tmCache[tmSel] || null; tmLoad(); }
-    }
+    if (board) body = teamBoard;
+    // Open fold: one full screen; the right half opens only when something is opened (a person, Lisa, a form).
     var right = !two ? "" : board && tmSel ? '<aside class="rpane detail"><div class="screen">' + teamScreen() + "</div></aside>"
-      : '<aside class="rpane" aria-label="' + esc(t("chat_title")) + '">' + chatHtml(true) + "</aside>";
+      : sideChat ? '<aside class="rpane" aria-label="' + esc(t("chat_title")) + '">' + chatHtml(true) + "</aside>" : "";
     var keepTop = board ? (app.querySelector(".rpane.detail .screen") || {}).scrollTop || 0 : 0;
     app.innerHTML = '<main class="screen">' + (stale ? '<div class="card small" style="background:var(--warn-soft);color:var(--warn);font-weight:700;margin-bottom:12px">⚠ ' + esc(t("stale")) + "</div>" : "") + body() + "</main>" + tabsHtml() + right;
     if (board && keepTop) { var ds = app.querySelector(".rpane.detail .screen"); if (ds) ds.scrollTop = keepTop; }
     bind();
-    if (two && app.querySelector(".rpane.detail")) { clearInterval(chatTimer); chatTimer = null; app.querySelectorAll('.rpane [data-tm=""]').forEach(function (b) { b.style.display = "none"; }); }
-    else if (two) {
+    syncSide();
+    if (!app.querySelector(".rpane #box")) { if (two) { clearInterval(chatTimer); chatTimer = null; } }
+    else {
       var rp = app.querySelector(".rpane"); bindChat(rp);
       var bx = rp.querySelector("#box"); if (draft) { bx.value = draft; bx.oninput(); }
       drawChat(true);
@@ -675,11 +676,11 @@
     }
   }
   function tabsHtml() {
-    var keys = wide() ? ["home", isOwner() ? "team" : "plan", "receipts", "requests", "profile"] : ["home", "receipts", "requests", "chat", "profile"];
+    var keys = wide() ? (isOwner() ? ["home", "team", "receipts", "requests", "chat", "profile"] : ["home", "plan", "receipts", "requests", "chat", "profile"]) : ["home", "receipts", "requests", "chat", "profile"];
     return '<nav class="tabs" aria-label="Menu">' + keys.map(function (k) {
       var n = k === "chat" ? data && data.unread : k === "receipts" ? receipts && receipts.to_confirm : k === "team" && tmList ? tmList.reduce(function (a, x) { return a + (x.requests_open || 0); }, 0) : 0;
       var badge = n > 0 ? '<span class="badge">' + n + "</span>" : "";
-      var cur = tab === k || (k === "home" && ((tab === "plan" && !wide()) || tab === "chat" || tab === "search" || tab === "menu" || (tab === "team" && !(wide() && isOwner())) || tab === "bills" || tab === "reports" || tab === "tasks" || tab === "cars" || tab === "inbox" || tab === "bonus" || tab === "slots"));
+      var cur = (k === "chat" && wide() ? sideChat : tab === k) || (k === "home" && ((tab === "plan" && !wide()) || (tab === "chat" && !wide()) || tab === "search" || tab === "menu" || (tab === "team" && !(wide() && isOwner())) || tab === "bills" || tab === "reports" || tab === "tasks" || tab === "cars" || tab === "inbox" || tab === "bonus" || tab === "slots"));
       return '<button type="button" data-tab="' + k + '"' + (cur ? ' aria-current="page"' : "") + ">" + ICON[k] + "<span>" + esc(t(k === "receipts" ? "up_tab" : k === "team" ? "tm_title" : k)) + "</span>" + badge + "</button>";
     }).join("") + "</nav>";
   }
@@ -688,7 +689,11 @@
   function tabsBadge() { var n = app.querySelector(".tabs"); if (n) { n.outerHTML = tabsHtml(); bindTabs(); } }
   function bindTabs() { app.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { go(b.dataset.tab); }; }); }
   function go(k) {
-    if (k === "chat" && wide() && app.querySelector(".rpane")) { var bx = app.querySelector(".rpane #box"); if (bx) bx.focus({ preventScroll: true }); return; }
+    if (k === "chat" && wide()) {
+      if (sideChat && app.querySelector(".rpane #box") && !sheet) { sideChat = false; render(); return; }   // second tap closes Lisa
+      closeSheet(); sideChat = true; if (tab === "team") tmSel = null; render();
+      var bx = app.querySelector(".rpane #box"); if (bx) bx.focus({ preventScroll: true }); return; }
+    if (wide() && sheet) closeSheet();
     if (k === "team") { tmList = null; tmSel = null; tmPerson = null; tmPin = null; tmCache = {}; tmView = "home"; } if (k === "bills" || k === "reports") ownAll = null; tab = k; store("team_tab", k); clearInterval(chatTimer); chatTimer = null; window.scrollTo(0, 0); render(); if (k === "receipts" || k === "tasks") loadReceipts(); if (k === "slots") loadCars(); }
   function bind() {
     bindTabs(); bindTeam(); bindOwner();
@@ -1298,10 +1303,10 @@
   }
   function bindTeam() {
     app.querySelectorAll("[data-qd]").forEach(function (b) { b.onclick = function () {
-      var x = b.dataset.qd.split("|"); tmSel = x[0]; tmPin = null; tmPerson = tmCache[tmSel] || null; render(); if (tmPerson) decideSheet(+x[1]); }; });
+      var x = b.dataset.qd.split("|"); tmSel = x[0]; sideChat = false; tmPin = null; tmPerson = tmCache[tmSel] || null; render(); if (tmPerson) decideSheet(+x[1]); }; });
     app.querySelectorAll("[data-dc]").forEach(function (b) { b.onclick = function () { decideSheet(+b.dataset.dc); }; });
     app.querySelectorAll("[data-tm]").forEach(function (b) { b.onclick = function () {
-      tmSel = b.dataset.tm || null; tmPin = null; tmPerson = tmSel ? tmCache[tmSel] || null : null;
+      tmSel = b.dataset.tm || null; tmPin = null; if (tmSel) sideChat = false; tmPerson = tmSel ? tmCache[tmSel] || null : null;
       if (!tmSel) tmList = null; else if (tmPerson) tmLoad();   // shown from the cache at once, fresh data follows
       window.scrollTo(0, 0); render(); }; });
     app.querySelectorAll("[data-tmv]").forEach(function (b) { b.onclick = function () { tmView = b.dataset.tmv; window.scrollTo(0, 0); render(); }; });
@@ -1555,8 +1560,9 @@
   }
   function openSheet(inner, after) {
     closeSheet();
-    var s = el('<div><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>' + inner + "</div></div>");
-    document.body.appendChild(s); sheet = s; document.documentElement.classList.add("sheet-open");
+    var s = el('<div><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div><button type="button" class="back xclose sheet-x" aria-label="Close">✕</button>' + inner + "</div></div>");
+    document.body.appendChild(s); sheet = s; document.documentElement.classList.add("sheet-open"); syncSide();
+    s.querySelector(".sheet-x").onclick = function () { closeSheet(); };
     (function (sh) {
       var y0 = null, dy = 0, fromGrab = false;
       sh.addEventListener("touchstart", function (e) {
@@ -1592,7 +1598,7 @@
   function closeSheet(e) {
     if (e && e.type === "click" && Date.now() < pickedAt) { console.log("sheet: tap ignored after picker"); return; }
     if (sheet) { console.log("sheet: closed"); sheet.remove(); sheet = null; }
-    document.documentElement.classList.remove("sheet-open");
+    document.documentElement.classList.remove("sheet-open"); syncSide();
   }
 
   function askSheet(kind) {
@@ -1660,12 +1666,13 @@
   /* ---------------- Chat ---------------- */
   function chatHtml(pane) {
     return '<div class="chat' + (pane ? " pane" : "") + '"><header class="chat-head">' + (pane ? "" : '<button class="back" aria-label="Back" data-go="home">' + ICON.back + "</button>") + '<div class="avatar" aria-hidden="true"><i></i></div><div class="grow"><b>' + esc(t("chat_title")) +
-      '</b><div class="muted small">' + esc(t("chat_sub")) + '</div></div></header><div class="small" role="note" style="margin:8px var(--gutter) 0;padding:8px 12px;border-radius:12px;background:var(--warn-soft);line-height:1.35">ⓘ ' + esc(t("ai_note")) + '</div><div class="msgs" id="msgs"></div>' +
+      '</b><div class="muted small">' + esc(t("chat_sub")) + '</div></div>' + (pane ? '<button class="back xclose" aria-label="Close" data-closechat>✕</button>' : "") + '</header><div class="small" role="note" style="margin:8px var(--gutter) 0;padding:8px 12px;border-radius:12px;background:var(--warn-soft);line-height:1.35">ⓘ ' + esc(t("ai_note")) + '</div><div class="msgs" id="msgs"></div>' +
       '<div class="quick">' + ["q1", "q2", "q3"].map(function (q) { return '<button type="button" data-qq="' + q + '">' + esc(t(q)) + "</button>"; }).join("") + "</div>" +
       '<form class="composer" id="form"><textarea id="box" rows="1" placeholder="' + esc(t("ph")) + '" aria-label="' + esc(t("msg")) + '"></textarea><button type="submit" aria-label="' + esc(t("send")) + '">' + ICON.send + "</button></form></div>";
   }
   function bindChat(root) {
     var bk = root.querySelector(".chat-head [data-go]"); if (bk) bk.onclick = function () { go("home"); };
+    var xc = root.querySelector("[data-closechat]"); if (xc) xc.onclick = function () { sideChat = false; render(); };
     root.querySelectorAll("[data-qq]").forEach(function (b) { b.onclick = function () { sendChat(t(b.dataset.qq)); }; });
     var box = root.querySelector("#box"), form = root.querySelector("#form");
     box.oninput = function () { box.style.height = "auto"; box.style.height = Math.min(box.scrollHeight, 120) + "px"; };

@@ -181,27 +181,37 @@ textarea.in { min-height: 96px; resize: vertical; }
 html.sheet-open, html.sheet-open body { overflow: hidden; }
 .scrim { touch-action: none; }
 
-/* Open foldable (Fold, iPhone Duo inner screen) and tablets: two panes split on the hinge.
-   Left half = the app as on a phone (tabs under it, sheets open over it), right half = Lisa's chat,
-   always open. On a flat Fold the halves meet at the crease, so nothing sits across it. */
+/* Open foldable (Fold, iPhone Duo inner screen) and tablets. One full screen; when something is opened
+   (a receipt, a form, a person, Lisa) the screen shrinks to the left half and the item opens on the right
+   half, split on the hinge. Closing it (✕) gives the full screen back. */
 html.wide { --lw: 50%; }
-@media (min-width: 1100px) { html.wide { --lw: calc(100% - 440px); } }
+@media (min-width: 1100px) { html.wide { --lw: calc(100% - 460px); } }
 @media (horizontal-viewport-segments: 2) { html.wide { --lw: env(viewport-segment-width 0 0, 50%); } }
-html.wide .screen { width: var(--lw); max-width: none; margin: 0; padding-bottom: calc(84px + var(--safe-b)); }
-html.wide .screen > * { max-width: 600px; margin-left: auto; margin-right: auto; }
-html.wide .screen > .top { margin-top: 4px; margin-bottom: 18px; }
-html.wide .tabs { right: auto; width: var(--lw); }
+.xclose { display: none; }
+html.wide .screen { width: 100%; max-width: none; margin: 0; padding-bottom: calc(84px + var(--safe-b)); transition: width .22s ease; }
+html.wide .screen > * { max-width: 720px; margin-left: auto; margin-right: auto; }
+html.wide.has-side .screen { width: var(--lw); }
+html.wide.has-side .screen > * { max-width: 600px; }
+html.wide .tabs { right: auto; width: 100%; }
+html.wide.has-side .tabs { width: var(--lw); }
 html.wide .rpane { position: fixed; top: 0; bottom: 0; right: 0; left: var(--lw); z-index: 30;
-  border-left: 1px solid var(--line); background: var(--bg); }
+  border-left: 1px solid var(--line); background: var(--bg); animation: side .22s cubic-bezier(.16,.84,.3,1); }
 html.wide .rpane .chat { height: 100%; max-width: none; }
 html.wide .rpane .chat-head { padding-left: 20px; }
 html.wide .rpane .msg { max-width: 86%; }
-html.wide .scrim { right: auto; width: var(--lw); }
-html.wide .sheet { right: auto; width: var(--lw); max-width: none; margin: 0; }
-html.wide .toast { left: calc(var(--lw) / 2); max-width: calc(var(--lw) - 32px); }
-@media (prefers-color-scheme: dark) { html.wide .rpane { background: var(--bg); } }
+html.wide .xclose { display: grid; font-size: 18px; font-weight: 700; }
 html.wide .rpane.detail .screen { width: auto; height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: calc(var(--safe-t) + 12px) 20px 24px; }
 html.wide .rpane.detail .screen > * { max-width: 640px; }
-html.wide [data-qd], html.wide [data-tm] { cursor: pointer; }
-html.wide main [data-tm][aria-current="true"] { background: var(--mint-soft); border-radius: 12px; }
 html.wide .rpane.detail .top + div[style*="overflow-x"] { display: none; } /* names are already in the list on the left */
+html.wide main [data-tm][aria-current="true"] { background: var(--mint-soft); border-radius: 12px; }
+/* Forms and receipts open as the right half, not as a sheet from below; the left half stays usable. */
+html.wide .scrim { display: none; }
+html.wide .sheet { top: 0; bottom: 0; left: var(--lw); right: 0; width: auto; max-width: none; max-height: none; margin: 0; z-index: 41;
+  border-radius: 0; border-left: 1px solid var(--line); padding-top: calc(var(--safe-t) + 14px); animation: side .22s cubic-bezier(.16,.84,.3,1); }
+html.wide .sheet .grab { display: none; }
+html.wide .sheet-x { position: sticky; top: 0; margin: 0 0 4px auto; z-index: 2; }
+html.wide.sheet-open, html.wide.sheet-open body { overflow: visible; }
+html.wide .toast { left: 50%; }
+html.wide.has-side .toast { left: calc(var(--lw) / 2); max-width: calc(var(--lw) - 32px); }
+@keyframes side { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { html.wide .rpane, html.wide .sheet, html.wide .screen { animation: none; transition: none; } }
