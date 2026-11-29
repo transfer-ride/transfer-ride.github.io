@@ -239,7 +239,7 @@ html.wide.has-side .toast { left: calc(var(--lw) / 2); max-width: calc(var(--lw)
 .msg.new { animation: msgIn .32s cubic-bezier(.2,.9,.25,1.15); }
 .msg.me.new { transform-origin: 100% 100%; }
 .msg.them.new { transform-origin: 0 100%; }
-.msg.them:not(.owner) { border-left: 3px solid var(--ag); }
+.msg.them:not(.owner) { background: color-mix(in srgb, var(--ag) 9%, var(--raised)); }
 .ag-intro { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: auto 0; animation: swapIn .3s ease; }
 .typing { display: flex; align-items: center; gap: 4px; }
 .typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--ag); opacity: .3; animation: blink 1.1s infinite ease-in-out; }
