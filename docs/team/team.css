@@ -257,3 +257,6 @@ b.ok { color: var(--deep, #1f9d6a); }
 @keyframes blink { 0%, 80%, 100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
 @keyframes ring { 0%, 100% { transform: rotate(0); } 10% { transform: rotate(14deg); } 20% { transform: rotate(-12deg); } 30% { transform: rotate(8deg); } 40% { transform: rotate(-4deg); } 50% { transform: rotate(0); } }
 @media (prefers-reduced-motion: reduce) { .msg.new, .msgs.swap, .ag-intro, .agents .dot, .pushcard, .pushcard .bell, .typing i { animation: none; } }
+/* Chat open on a phone: the page under it never scrolls (keyboard used to push the whole screen up, 29.11.2026). */
+html.chat-open, html.chat-open body { overflow: hidden; overscroll-behavior: none; }
+.pinmask { border: 0; background: var(--line); color: inherit; font: inherit; font-weight: 700; letter-spacing: 2px; border-radius: 6px; padding: 0 6px; }
