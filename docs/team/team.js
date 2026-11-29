@@ -26,7 +26,7 @@
       menu: "Menü", search: "Suche", search_ph: "Suchen: Urlaub, Schicht, Regeln …", no_hits: "Nichts gefunden.", c_news: "Neuigkeiten", c_company: "Über Transfer", c_benefits: "Vorteile", c_learning: "Lernen", c_development: "Entwicklung", c_guidelines: "Richtlinien", c_favs: "Favoriten", no_favs: "Tippe bei einem Beitrag auf ☆, um ihn hier zu sammeln.", full_plan: "Ganzer Plan", my_plan: "Mein Plan",
       app: "Team", forgot: "PIN vergessen?", forgot_txt: "Schreib Lisa im Chat oder sag es uns. Du bekommst einen neuen PIN (oder wir tragen eine neue Handynummer ein). Alle deine Daten bleiben.", pin: "PIN eingeben", pin_sub: "Dein 4-stelliger PIN", mobile_no: "Deine Handynummer", phone_bad: "Bitte die Handynummer prüfen.", wrong: "Falscher PIN. Noch {n} Versuche.",
       locked: "Zu viele Versuche. Bitte später noch einmal.", offline: "Keine Verbindung. Bitte später noch einmal.",
-      home: "Start", plan: "Plan", requests: "Anträge", chat: "HR-Chat", profile: "Profil",
+      home: "Start", plan: "Plan", requests: "Anträge", chat: "Chat", profile: "Profil",
       cs_title: "Auto-Zeiten", cs_sub: "Freie Autos – wähle, wann du fahren möchtest", cs_home: "Freie Auto-Zeiten: wähle, wann du fahren möchtest", cs_home_n: "{n} freies Zeitfenster für ein Auto|{n} freie Zeitfenster für Autos", cs_note: "Das ist ein Wunsch, noch keine feste Zusage. Wir wägen alle Bedürfnisse ab, und die Firma entscheidet. Du bekommst eine Nachricht, sobald entschieden ist.", cs_none: "Gerade sind keine Autos frei. Schau später wieder rein.", cs_pick: "Zeit wünschen", cs_take: "Für mich nehmen", cs_offer: "+ Auto anbieten", cs_cancel_slot: "Zeitfenster löschen", cs_cancel_q: "Dieses Zeitfenster löschen? Alle Wünsche dafür werden abgesagt.", cs_vehicle: "Auto", cs_from: "Von", cs_to: "Bis", cs_note_f: "Notiz (freiwillig)", cs_note_ph: "z. B. ich möchte am Flughafen fahren", cs_send_wish: "Wunsch senden", cs_save: "Anbieten", cs_taken: "schon vergeben", cs_mine_ok: "deine Zeit", cs_wishes_n: "{n} Wunsch|{n} Wünsche", cs_mine: "Meine Wünsche", cs_all: "Wünsche der Fahrer", st_wish: "Wunsch – offen", st_ok: "Bestätigt", st_no: "Nicht möglich", cs_withdraw: "Zurückziehen", cs_withdraw_q: "Diesen Wunsch zurückziehen?", cs_yes: "Zusagen", cs_no: "Absagen", cs_no_q: "Diesen Wunsch absagen? Der Fahrer bekommt eine Nachricht.", cs_sent: "Wunsch gesendet – die Firma entscheidet", cs_taken_toast: "Für dich eingetragen", cs_offered: "Zeitfenster angeboten", cs_time: "Bitte eine Zeit innerhalb des Zeitfensters wählen.", cs_overlap: "Für diese Zeit hast du schon einen Wunsch.", cs_owner_hint: "Du hast immer Vorrang: Nimmst du ein Auto selbst, werden überschneidende Wünsche abgesagt. Die Fahrer sehen nur, dass die Firma anders entschieden hat.", ow_cs: "{n} neuer Auto-Wunsch|{n} neue Auto-Wünsche", cs_you: "Du", bn_title: "Boni", bn_sub: "Was du zusätzlich bekommen kannst", bn_home: "Bring einen Fahrer mit: bis zu 200 € in Tankgutscheinen", bn_home_vz: "Boni bis 50 € im Monat + 200 € für jeden Fahrer, den du mitbringst",
       bn_how: "Alle Boni gibt es als Gutscheine für Kraftstoff oder Ladestrom, ohne Steuer und Abgaben (§ 8 EStG). Keine Barauszahlung. Insgesamt höchstens 50 € pro Monat.", bn_contract: "So steht es in deinem Arbeitsvertrag. Verbindlich ist nur der Vertrag.", bn_owner: "Du siehst alle Boni. Jeder Mitarbeiter sieht nur die aus seinem Vertrag.",
       bn_ref_t: "Freund als Fahrer empfehlen", bn_ref_a: "bis 200 €", bn_ref_d: "Trag deinen Freund hier ein, bevor er sich bewirbt. Er war noch nie bei uns, wird in Vollzeit eingestellt und ist nach 3 Monaten noch in Vollzeit dabei. Dann bekommst du 4 Monate lang jeden Monat einen Gutschein über 50 €, solange ihr beide bei uns arbeitet. Für mehrere Freunde gibt es den Bonus mehrmals.",
@@ -75,7 +75,7 @@
       menu: "Menu", search: "Search", search_ph: "Search: leave, shift, rules …", no_hits: "Nothing found.", c_news: "News", c_company: "About Transfer", c_benefits: "Benefits", c_learning: "Learning", c_development: "Development", c_guidelines: "Guidelines", c_favs: "Favourites", no_favs: "Tap ☆ on a post to keep it here.", full_plan: "Full schedule", my_plan: "My schedule",
       app: "Team", forgot: "Forgot your PIN?", forgot_txt: "Write to Lisa in the chat or tell us. You get a new PIN (or we enter a new mobile number). All your data stays.", pin: "Enter your PIN", pin_sub: "Your 4-digit PIN", mobile_no: "Your mobile number", phone_bad: "Please check the mobile number.", wrong: "Wrong PIN. {n} tries left.",
       locked: "Too many tries. Please try later.", offline: "No connection. Please try later.",
-      home: "Home", plan: "Schedule", requests: "Requests", chat: "HR chat", profile: "Profile",
+      home: "Home", plan: "Schedule", requests: "Requests", chat: "Chat", profile: "Profile",
       cs_title: "Car times", cs_sub: "Free cars – pick when you would like to drive", cs_home: "Free car times: pick when you would like to drive", cs_home_n: "{n} free time window for a car|{n} free time windows for cars", cs_note: "This is a wish, not a firm promise yet. We weigh all needs and the company decides. You get a message as soon as it is decided.", cs_none: "No cars are free right now. Check again later.", cs_pick: "Pick a time", cs_take: "Take it myself", cs_offer: "+ Offer a car", cs_cancel_slot: "Delete time window", cs_cancel_q: "Delete this time window? All wishes for it are declined.", cs_vehicle: "Car", cs_from: "From", cs_to: "To", cs_note_f: "Note (optional)", cs_note_ph: "e.g. I would like to drive at the airport", cs_send_wish: "Send wish", cs_save: "Offer", cs_taken: "already taken", cs_mine_ok: "your time", cs_wishes_n: "{n} wish|{n} wishes", cs_mine: "My wishes", cs_all: "Drivers' wishes", st_wish: "Wish – open", st_ok: "Confirmed", st_no: "Not possible", cs_withdraw: "Withdraw", cs_withdraw_q: "Withdraw this wish?", cs_yes: "Confirm", cs_no: "Decline", cs_no_q: "Decline this wish? The driver gets a message.", cs_sent: "Wish sent – the company decides", cs_taken_toast: "Booked for you", cs_offered: "Time window offered", cs_time: "Please pick a time inside the time window.", cs_overlap: "You already have a wish for this time.", cs_owner_hint: "You always come first: if you take a car yourself, overlapping wishes are declined. Drivers only see that the company decided otherwise.", ow_cs: "{n} new car wish|{n} new car wishes", cs_you: "You", bn_title: "Bonuses", bn_sub: "What you can earn on top", bn_home: "Bring a driver: up to €200 in fuel vouchers", bn_home_vz: "Bonuses up to €50 a month + €200 for every driver you bring",
       bn_how: "All bonuses come as vouchers for fuel or charging, free of tax and contributions (sec. 8 EStG). No cash. At most €50 a month in total.", bn_contract: "This is what your employment contract says. Only the contract is binding.", bn_owner: "You see all bonuses. Each employee sees only the ones in their contract.",
       bn_ref_t: "Recommend a friend as a driver", bn_ref_a: "up to €200", bn_ref_d: "Add your friend here before they apply. They have never worked for us, are hired full-time and are still full-time after 3 months. Then you get a €50 voucher every month for 4 months, as long as you both work for us. Several friends, several bonuses.",
@@ -124,7 +124,7 @@
       menu: "Μενού", search: "Αναζήτηση", search_ph: "Αναζήτηση: άδεια, βάρδια, κανόνες …", no_hits: "Δεν βρέθηκε τίποτα.", c_news: "Νέα", c_company: "Για το Transfer", c_benefits: "Παροχές", c_learning: "Εκπαίδευση", c_development: "Εξέλιξη", c_guidelines: "Κανόνες", c_favs: "Αγαπημένα", no_favs: "Πάτα ☆ σε μια ανάρτηση για να τη βρίσκεις εδώ.", full_plan: "Όλο το πρόγραμμα", my_plan: "Το πρόγραμμά μου",
       app: "Team", forgot: "Ξέχασες το PIN;", forgot_txt: "Γράψε στη Lisa στο chat ή πες το σε εμάς. Παίρνεις νέο PIN (ή βάζουμε νέο κινητό). Όλα τα δεδομένα σου μένουν.", pin: "Βάλε το PIN", pin_sub: "Το 4ψήφιο PIN σου", mobile_no: "Το κινητό σου", phone_bad: "Έλεγξε τον αριθμό του κινητού.", wrong: "Λάθος PIN. Απομένουν {n} προσπάθειες.",
       locked: "Πολλές προσπάθειες. Δοκίμασε αργότερα.", offline: "Χωρίς σύνδεση. Δοκίμασε αργότερα.",
-      home: "Αρχική", plan: "Πρόγραμμα", requests: "Αιτήματα", chat: "Chat HR", profile: "Προφίλ",
+      home: "Αρχική", plan: "Πρόγραμμα", requests: "Αιτήματα", chat: "Chat", profile: "Προφίλ",
       cs_title: "Ώρες αυτοκινήτου", cs_sub: "Ελεύθερα αυτοκίνητα – διάλεξε πότε θέλεις να οδηγήσεις", cs_home: "Ελεύθερες ώρες αυτοκινήτου: διάλεξε πότε θέλεις να οδηγήσεις", cs_home_n: "{n} ελεύθερο χρονικό παράθυρο για αυτοκίνητο|{n} ελεύθερα χρονικά παράθυρα για αυτοκίνητα", cs_note: "Αυτό είναι επιθυμία, όχι ακόμα σίγουρη κράτηση. Αξιολογούμε όλες τις ανάγκες και αποφασίζει η εταιρεία. Θα πάρεις μήνυμα μόλις αποφασιστεί.", cs_none: "Αυτή τη στιγμή δεν υπάρχει ελεύθερο αυτοκίνητο. Δες ξανά αργότερα.", cs_pick: "Διάλεξε ώρα", cs_take: "Το παίρνω εγώ", cs_offer: "+ Διάθεση αυτοκινήτου", cs_cancel_slot: "Διαγραφή παραθύρου", cs_cancel_q: "Να διαγραφεί αυτό το χρονικό παράθυρο; Όλες οι επιθυμίες γι' αυτό απορρίπτονται.", cs_vehicle: "Αυτοκίνητο", cs_from: "Από", cs_to: "Έως", cs_note_f: "Σημείωση (προαιρετικά)", cs_note_ph: "π.χ. θέλω να οδηγήσω στο αεροδρόμιο", cs_send_wish: "Αποστολή επιθυμίας", cs_save: "Διάθεση", cs_taken: "ήδη πιασμένο", cs_mine_ok: "η ώρα σου", cs_wishes_n: "{n} επιθυμία|{n} επιθυμίες", cs_mine: "Οι επιθυμίες μου", cs_all: "Επιθυμίες οδηγών", st_wish: "Επιθυμία – ανοιχτή", st_ok: "Επιβεβαιώθηκε", st_no: "Δεν γίνεται", cs_withdraw: "Ανάκληση", cs_withdraw_q: "Να ανακληθεί αυτή η επιθυμία;", cs_yes: "Έγκριση", cs_no: "Απόρριψη", cs_no_q: "Να απορριφθεί αυτή η επιθυμία; Ο οδηγός θα πάρει μήνυμα.", cs_sent: "Η επιθυμία στάλθηκε – αποφασίζει η εταιρεία", cs_taken_toast: "Καταχωρήθηκε για σένα", cs_offered: "Το παράθυρο διατέθηκε", cs_time: "Διάλεξε ώρα μέσα στο χρονικό παράθυρο.", cs_overlap: "Έχεις ήδη επιθυμία γι' αυτή την ώρα.", cs_owner_hint: "Εσύ έχεις πάντα προτεραιότητα: αν πάρεις εσύ ένα αυτοκίνητο, οι επιθυμίες που πέφτουν πάνω απορρίπτονται. Οι οδηγοί βλέπουν μόνο ότι η εταιρεία αποφάσισε αλλιώς.", ow_cs: "{n} νέα επιθυμία αυτοκινήτου|{n} νέες επιθυμίες αυτοκινήτου", cs_you: "Εσύ", bn_title: "Μπόνους", bn_sub: "Τι μπορείς να κερδίσεις επιπλέον", bn_home: "Φέρε έναν φίλο οδηγό: έως 200 € σε κουπόνια καυσίμων", bn_home_vz: "Μπόνους έως 50 € τον μήνα + 200 € για κάθε οδηγό που φέρνεις",
       bn_how: "Όλα τα μπόνους δίνονται ως κουπόνια για καύσιμα ή φόρτιση, χωρίς φόρο και εισφορές (§ 8 EStG). Όχι σε μετρητά. Συνολικά έως 50 € τον μήνα.", bn_contract: "Έτσι γράφει η σύμβασή σου. Δεσμευτική είναι μόνο η σύμβαση.", bn_owner: "Εσύ βλέπεις όλα τα μπόνους. Κάθε υπάλληλος βλέπει μόνο όσα έχει η σύμβασή του.",
       bn_ref_t: "Πρότεινε έναν φίλο για οδηγό", bn_ref_a: "έως 200 €", bn_ref_d: "Γράψε τον φίλο σου εδώ πριν κάνει αίτηση. Δεν έχει δουλέψει ποτέ σε εμάς, προσλαμβάνεται με πλήρη απασχόληση και μετά από 3 μήνες δουλεύει ακόμα πλήρη απασχόληση. Τότε παίρνεις για 4 μήνες ένα κουπόνι 50 € κάθε μήνα, όσο δουλεύετε και οι δύο σε εμάς. Για κάθε φίλο, ξανά μπόνους.",
@@ -635,7 +635,7 @@
   function start() {
     stopTimers();
     if (!data) { var ch = cacheGet("home"); if (ch) { data = ch; receipts = receipts || cacheGet("rc"); render(); } }
-    refresh().then(function () { render(); loadReceipts().then(function () { if (tab === "home" && !sheet) render(); }); homeTimer = setInterval(function () { refresh().then(function () { if (tab !== "chat" && !sheet && !typing()) render(); else tabsBadge(); }); }, 30000); })
+    refresh().then(function () { render(); pushEnable(false); if (/^#(chat-|team|home|tasks)/.test(location.hash)) openLink(location.hash); loadReceipts().then(function () { if (tab === "home" && !sheet) render(); }); homeTimer = setInterval(function () { refresh().then(function () { if (tab !== "chat" && !sheet && !typing()) render(); else tabsBadge(); }); }, 30000); })
       .catch(function (e) {
         if (!token) return;
         if (data && e.network) { stale = true; render(); clearTimeout(start.retry); start.retry = setTimeout(start, 20000); return; }
@@ -696,7 +696,7 @@
     if (wide() && sheet) closeSheet();
     if (k === "team") { tmList = null; tmSel = null; tmPerson = null; tmPin = null; tmCache = {}; tmView = "home"; } if (k === "bills" || k === "reports") ownAll = null; tab = k; store("team_tab", k); clearInterval(chatTimer); chatTimer = null; window.scrollTo(0, 0); render(); if (k === "receipts" || k === "tasks") loadReceipts(); if (k === "slots") loadCars(); }
   function bind() {
-    bindTabs(); bindTeam(); bindOwner();
+    bindTabs(); bindTeam(); bindOwner(); bindPush();
     app.querySelectorAll("[data-rseg]").forEach(function (b) { b.onclick = function () { rSeg = b.dataset.rseg; rMonth = ""; store("team_rseg", rSeg); render(); }; });
     app.querySelectorAll("[data-rmonth]").forEach(function (b) { b.onclick = function () { rMonth = b.dataset.rmonth; render(); }; });
     var rqi = app.querySelector("#rq"); if (rqi) rqi.oninput = function () { rQuery = rqi.value; var y = window.scrollY; render(); window.scrollTo(0, y); var n = app.querySelector("#rq"); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } };
@@ -704,7 +704,7 @@
     app.querySelectorAll("[data-refer]").forEach(function (b) { b.onclick = referSheet; });
     bindCars();
     app.querySelectorAll("[data-go]").forEach(function (b) { b.onclick = function () { go(b.dataset.go); }; });
-    app.querySelectorAll("[data-q]").forEach(function (b) { b.onclick = function () { go("chat"); setTimeout(function () { sendChat(b.dataset.q); }, 50); }; });
+    app.querySelectorAll("[data-q]").forEach(function (b) { b.onclick = function () { chatWith = "lisa"; go("chat"); setTimeout(function () { sendChat(b.dataset.q); }, 50); }; });
     app.querySelectorAll("[data-view]").forEach(function (b) { b.onclick = function () { planView = b.dataset.view; render(); }; });
     app.querySelectorAll("[data-slip]").forEach(function (b) { b.onclick = function () { slipSheet(b.dataset.slip); }; });
     app.querySelectorAll("[data-req]").forEach(function (b) { b.onclick = function () { reqSheet(+b.dataset.req); }; });
@@ -726,7 +726,7 @@
     var ps = app.querySelector("#psave"); if (ps) ps.onclick = function () {
       var days = {}; app.querySelectorAll("[data-pd]").forEach(function (r) { var i = r.querySelectorAll("input"); days[r.dataset.pd] = { ok: i[0].checked, from: i[1].value, to: i[2].value }; });
       ps.disabled = true;
-      rpc("team_prefs", { p_token: token, p_prefs: { days: days, note: app.querySelector("#pnote").value.trim() } }).then(function (home) { data = home; toast(t("saved")); render(); }).catch(function (e) { ps.disabled = false; toast(e.message); });
+      rpc("team_prefs", { p_token: token, p_prefs: Object.assign({}, data.prefs || {}, { days: days, note: app.querySelector("#pnote").value.trim() }) }).then(function (home) { data = home; toast(t("saved")); render(); }).catch(function (e) { ps.disabled = false; toast(e.message); });
     };
     app.querySelectorAll("[data-fav]").forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); toggleFav(b.dataset.fav); render(); }; });
     app.querySelectorAll("[data-delpost]").forEach(function (b) { b.onclick = function (e) { e.stopPropagation(); if (!window.confirm(t("np_del_q"))) return;
@@ -747,7 +747,7 @@
     var ns = nextShift(), left = leaveLeft(), open = (data.requests || []).filter(function (r) { return r.status === "open" || r.status === "with_owner"; }).length;
     var h = '<div class="top"><div><div class="muted small">' + esc(new Date().toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" })) + "</div>" +
       "<h1>" + esc(t("hello", first)) + "</h1></div>" + (DEMO ? '<span class="chip info">' + esc(t("demo")) + "</span>" : "") + '<span style="display:flex;gap:8px"><button class="back" aria-label="' + esc(t("menu")) + '" data-go="menu">' + ICON.menu + '</button><button class="back" aria-label="' + esc(t("search")) + '" data-go="search">' + ICON.search + "</button></span></div>";
-    h += onboardingCard(p);
+    h += onboardingCard(p) + pushCard();
     h += '<section class="hero" data-go="plan" role="button" tabindex="0"><div class="muted">' + esc(t("next_shift")) + "</div>" +
       (ns ? '<div class="big">' + esc(dateLabel(ns.day)) + "</div><div>" + esc(ns.start + " – " + ns.end) + (ns.note ? " · " + esc(ns.note) : "") + "</div>"
           : '<div class="big">' + esc(t("no_shift")) + "</div>") + '<div style="margin-top:12px;color:var(--mint);font-weight:700">' + esc(t("full_plan")) + " ›</div></section>";
@@ -1663,12 +1663,105 @@
     });
   }
 
+  /* ---------------- Agents (owner 29.11.2026: talk to each agent on its own) + Push ---------------- */
+  var AG = [
+    { k: "lisa", n: "Lisa", c: "#1f9d6a", r: { de: "Personal", en: "HR", el: "Προσωπικό" },
+      i: { de: "Plan, Urlaub, Krankmeldung, Verträge, Lohn.", en: "Plan, leave, sick notes, contracts, pay.", el: "Πρόγραμμα, άδειες, ασθένεια, συμβάσεις, μισθός." } },
+    { k: "jonas", n: "Jonas", c: "#3867d6", r: { de: "Buchhaltung", en: "Bookkeeping", el: "Λογιστήριο" },
+      i: { de: "Belege, Zahlungen, Rechnungen, Steuern.", en: "Receipts, payments, invoices, tax.", el: "Αποδείξεις, πληρωμές, τιμολόγια, φόροι." } },
+    { k: "daniel", n: "Daniel", c: "#e17a1b", r: { de: "Fahrzeuge", en: "Vehicles", el: "Οχήματα" },
+      i: { de: "Auto, Schaden, Panne, Schlüssel, Tankkarte.", en: "Car, damage, breakdown, keys, fuel card.", el: "Αυτοκίνητο, ζημιά, βλάβη, κλειδιά, κάρτα καυσίμων." } },
+    { k: "tobias", n: "Tobias", c: "#8e44ad", r: { de: "Kunden & Fahrten", en: "Customers & rides", el: "Πελάτες & διαδρομές" },
+      i: { de: "Fahrten, Kunden, Abholungen, Änderungen.", en: "Rides, customers, pick-ups, changes.", el: "Διαδρομές, πελάτες, παραλαβές, αλλαγές." } },
+  ];
+  var chatWith = "lisa", chatDrawn = 0, chatSeen = {};
+  try { chatSeen = JSON.parse(load("team_seen") || "{}") || {}; } catch (e) { chatSeen = {}; }
+  function agOf(k) { return AG.filter(function (a) { return a.k === k; })[0] || AG[0]; }
+  var TAG_RE = /^\[@(jonas|daniel|tobias)\]\s*/, HEAD_RE = /^(Jonas|Daniel|Tobias) \([^)]{1,40}\):\s*/;
+  function threadOf(m) {
+    var b = String(m.body || ""), x;
+    if (m.sender === "employee") { x = TAG_RE.exec(b); return x ? x[1] : "lisa"; }
+    x = HEAD_RE.exec(b); return x ? x[1].toLowerCase() : "lisa";
+  }
+  function cleanBody(m) { return String(m.body || "").replace(m.sender === "employee" ? TAG_RE : HEAD_RE, ""); }
+  function threadUnread(k) {
+    var seen = chatSeen[k] || 0;
+    return chat.filter(function (m) { return m.sender !== "employee" && m.id > seen && threadOf(m) === k; }).length;
+  }
+  function markSeen() {
+    var mx = 0; chat.forEach(function (m) { if (threadOf(m) === chatWith && m.id > mx) mx = m.id; });
+    if (mx > (chatSeen[chatWith] || 0)) { chatSeen[chatWith] = mx; store("team_seen", JSON.stringify(chatSeen)); }
+  }
+  var PX = {
+    de: { t: "Benachrichtigungen einschalten", s: "Wir melden uns sofort, wenn wir dich brauchen: Freigaben, Antworten, Aufgaben.", on: "Einschalten", no: "Später", ok: "Benachrichtigungen sind an ✓", off: "Benachrichtigungen", blocked: "In den Telefon-Einstellungen blockiert: dort für diese App erlauben.", state_on: "An", state_off: "Aus", iphone: "Auf dem iPhone: erst „Zum Home-Bildschirm“, dann hier einschalten.", agents: "Mit wem möchtest du schreiben?", typing: "{n} schreibt …", ph: "Nachricht an {n} …" },
+    en: { t: "Turn on notifications", s: "We tell you at once when we need you: approvals, answers, tasks.", on: "Turn on", no: "Later", ok: "Notifications are on ✓", off: "Notifications", blocked: "Blocked in the phone settings: allow it there for this app.", state_on: "On", state_off: "Off", iphone: "On iPhone: first “Add to Home Screen”, then turn it on here.", agents: "Who do you want to write to?", typing: "{n} is typing …", ph: "Message to {n} …" },
+    el: { t: "Άνοιξε τις ειδοποιήσεις", s: "Σε ειδοποιούμε αμέσως όταν σε χρειαζόμαστε: εγκρίσεις, απαντήσεις, εκκρεμότητες.", on: "Ενεργοποίηση", no: "Αργότερα", ok: "Οι ειδοποιήσεις είναι ανοιχτές ✓", off: "Ειδοποιήσεις", blocked: "Είναι μπλοκαρισμένες στις ρυθμίσεις του κινητού: επίτρεψέ τες εκεί για αυτή την εφαρμογή.", state_on: "Ανοιχτές", state_off: "Κλειστές", iphone: "Στο iPhone: πρώτα «Προσθήκη στην οθόνη Αφετηρίας», μετά άνοιξέ τες εδώ.", agents: "Με ποιον θέλεις να γράψεις;", typing: "Ο/Η {n} γράφει …", ph: "Μήνυμα στον/στην {n} …" },
+  };
+  function px(k, n) { var s = (PX[lang] || PX.de)[k] || PX.de[k] || k; return n == null ? s : s.replace("{n}", n); }
+  var VAPID = "BI9kZOlGqYdjcQjuijQsMtEFQ3Z1xeZ-vYiWrHAqtOVo9kpnkXrG1urFnevXhm4Vt-4FkWWVDLpoDnYhhJUkjuE";
+  function keyBytes(x) { var q = x.replace(/-/g, "+").replace(/_/g, "/"); q += "===".slice((q.length + 3) % 4); return Uint8Array.from(atob(q), function (c) { return c.charCodeAt(0); }); }
+  function pushOk() { return !DEMO && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; }
+  function pushState() { return !pushOk() ? "none" : Notification.permission; }
+  function pushEnable(ask) {
+    if (!pushOk() || !token) return Promise.resolve(false);
+    var perm = Notification.permission === "granted" || !ask ? Promise.resolve(Notification.permission) : Notification.requestPermission();
+    return perm.then(function (pm) {
+      if (pm !== "granted") return false;
+      return navigator.serviceWorker.ready.then(function (reg) {
+        return reg.pushManager.getSubscription().then(function (s) { return s || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: keyBytes(VAPID) }); });
+      }).then(function (s) {
+        var j = s.toJSON(), sub = { endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, at: ymd(new Date()) };
+        var pr = Object.assign({}, (data && data.prefs) || {}), list = (pr.push || []).filter(function (x) { return x && x.endpoint !== sub.endpoint; });
+        if ((pr.push || []).some(function (x) { return x && x.endpoint === sub.endpoint; })) return true;
+        pr.push = [sub].concat(list).slice(0, 3);
+        return rpc("team_prefs", { p_token: token, p_prefs: pr }).then(function (h) { if (h) data = h; return true; });
+      });
+    }).catch(function () { return false; });
+  }
+  function pushCard() {
+    if (pushState() !== "default" || load("team_push_no") === ymd(new Date())) return "";
+    return '<div class="card pushcard"><div class="bell" aria-hidden="true">🔔</div><div class="grow"><b>' + esc(px("t")) + '</b><div class="muted small">' + esc(px("s")) +
+      '</div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn dark sm" data-pushon>' + esc(px("on")) + '</button><button class="btn ghost sm" data-pushno>' + esc(px("no")) + "</button></div></div></div>";
+  }
+  function pushRow() {
+    var st = pushState();
+    if (st === "none") return /iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone ? '<div class="card"><b>🔔 ' + esc(px("off")) + '</b><div class="muted small">' + esc(px("iphone")) + "</div></div>" : "";
+    return '<div class="card" style="padding:4px 14px"><button class="row tap" style="width:100%;text-align:left" data-pushon><span class="grow t">🔔 ' + esc(px("off")) + '</span><b class="' + (st === "granted" ? "ok" : "muted") + '">' + esc(st === "granted" ? px("state_on") : px("state_off")) + "</b></button>" +
+      (st === "denied" ? '<div class="muted small" style="padding:0 0 10px">' + esc(px("blocked")) + "</div>" : "") + "</div>";
+  }
+  function bindPush() {
+    app.querySelectorAll("[data-pushon]").forEach(function (b) { b.onclick = function () {
+      if (pushState() === "denied") { toast(px("blocked")); return; }
+      b.disabled = true; pushEnable(true).then(function (ok) { b.disabled = false; if (ok) toast(px("ok")); render(); });
+    }; });
+    app.querySelectorAll("[data-pushno]").forEach(function (b) { b.onclick = function () { store("team_push_no", ymd(new Date())); render(); }; });
+  }
+  // A tap on a push opens the right place: #chat-jonas, #team (owner: waiting for you), #home.
+  function openLink(h) {
+    var m = /^#?chat-(lisa|jonas|daniel|tobias)$/.exec(h || ""), tgt = (h || "").replace(/^#/, "");
+    if (m) { chatWith = m[1]; chatDrawn = 0; go("chat"); }
+    else if (tgt === "team" && isOwner()) go("team");
+    else if (tgt === "home" || tgt === "tasks") go("home");
+    else return;
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+  }
+  if ("serviceWorker" in navigator) try { navigator.serviceWorker.addEventListener("message", function (e) { if (e.data && e.data.nav && data) openLink(e.data.nav); }); } catch (e) {}
+  window.addEventListener("hashchange", function () { if (data) openLink(location.hash); });
+
   /* ---------------- Chat ---------------- */
+  function agentsBar() {
+    return '<div class="agents" role="tablist" aria-label="' + esc(px("agents")) + '">' + AG.map(function (a) {
+      var n = a.k === chatWith ? 0 : threadUnread(a.k);
+      return '<button type="button" role="tab" data-ag="' + a.k + '" aria-selected="' + (a.k === chatWith) + '" style="--ag:' + a.c + '"><i>' + a.n[0] + "</i><span><b>" + a.n + "</b><small>" + esc(a.r[lang] || a.r.de) + "</small></span>" + (n ? '<em class="dot">' + n + "</em>" : "") + "</button>";
+    }).join("") + "</div>";
+  }
   function chatHtml(pane) {
-    return '<div class="chat' + (pane ? " pane" : "") + '"><header class="chat-head">' + (pane ? "" : '<button class="back" aria-label="Back" data-go="home">' + ICON.back + "</button>") + '<div class="avatar" aria-hidden="true"><i></i></div><div class="grow"><b>' + esc(t("chat_title")) +
-      '</b><div class="muted small">' + esc(t("chat_sub")) + '</div></div>' + (pane ? '<button class="back xclose" aria-label="Close" data-closechat>✕</button>' : "") + '</header><div class="small" role="note" style="margin:8px var(--gutter) 0;padding:8px 12px;border-radius:12px;background:var(--warn-soft);line-height:1.35">ⓘ ' + esc(t("ai_note")) + '</div><div class="msgs" id="msgs"></div>' +
-      '<div class="quick">' + ["q1", "q2", "q3"].map(function (q) { return '<button type="button" data-qq="' + q + '">' + esc(t(q)) + "</button>"; }).join("") + "</div>" +
-      '<form class="composer" id="form"><textarea id="box" rows="1" placeholder="' + esc(t("ph")) + '" aria-label="' + esc(t("msg")) + '"></textarea><button type="submit" aria-label="' + esc(t("send")) + '">' + ICON.send + "</button></form></div>";
+    var a = agOf(chatWith), isL = a.k === "lisa";
+    return '<div class="chat' + (pane ? " pane" : "") + '" style="--ag:' + a.c + '"><header class="chat-head">' + (pane ? "" : '<button class="back" aria-label="Back" data-go="home">' + ICON.back + "</button>") + '<div class="avatar ag" aria-hidden="true">' + a.n[0] + '</div><div class="grow"><b>' + esc(isL ? t("chat_title") : a.n + " · " + (a.r[lang] || a.r.de) + " (AI)") +
+      '</b><div class="muted small">' + esc(t("chat_sub")) + '</div></div>' + (pane ? '<button class="back xclose" aria-label="Close" data-closechat>✕</button>' : "") + "</header>" + agentsBar() +
+      '<div class="msgs" id="msgs"></div>' +
+      (isL ? '<div class="quick">' + ["q1", "q2", "q3"].map(function (q) { return '<button type="button" data-qq="' + q + '">' + esc(t(q)) + "</button>"; }).join("") + "</div>" : "") +
+      '<form class="composer" id="form"><textarea id="box" rows="1" enterkeyhint="send" placeholder="' + esc(isL ? t("ph") : px("ph", a.n)) + '" aria-label="' + esc(t("msg")) + '"></textarea><button type="submit" aria-label="' + esc(t("send")) + '">' + ICON.send + "</button></form></div>";
   }
   function bindChat(root) {
     var bk = root.querySelector(".chat-head [data-go]"); if (bk) bk.onclick = function () { go("home"); };
@@ -1678,33 +1771,65 @@
     box.oninput = function () { box.style.height = "auto"; box.style.height = Math.min(box.scrollHeight, 120) + "px"; };
     box.onkeydown = function (e) { if (e.key === "Enter" && !e.shiftKey && window.matchMedia("(pointer:fine)").matches) { e.preventDefault(); form.requestSubmit(); } };
     form.onsubmit = function (e) { e.preventDefault(); var v = box.value.trim(); if (v) { box.value = ""; box.oninput(); sendChat(v); } };
+    // The send button must not take the focus: the keyboard stays open between messages.
+    var sb = form.querySelector("button"); sb.onpointerdown = function (e) { e.preventDefault(); };
+    sb.onmousedown = function (e) { e.preventDefault(); };
+    box.onfocus = function () { var m = root.querySelector(".msgs"); setTimeout(function () { vvFit(); if (m) m.scrollTop = m.scrollHeight; }, 60); setTimeout(function () { if (m) m.scrollTop = m.scrollHeight; }, 350); };
+    var ms = root.querySelector(".msgs"); if (ms) { ms._stick = true; ms.onscroll = function () { ms._stick = ms.scrollHeight - ms.scrollTop - ms.clientHeight < 60; }; }
+    root.querySelectorAll("[data-ag]").forEach(function (b) { b.onclick = function () {
+      if (b.dataset.ag === chatWith) return;
+      var had = document.activeElement === box, draft = box.value;
+      chatWith = b.dataset.ag; chatDrawn = 0;
+      var c = root.classList.contains("chat") ? root : root.querySelector(".chat"), pane = c && c.classList.contains("pane");
+      var w = document.createElement("div"); w.innerHTML = chatHtml(pane); var nc = w.firstChild;
+      c.parentNode.replaceChild(nc, c); var host = pane ? nc.parentNode : app;
+      bindChat(host); vvFit(); drawChat(true, true); nc.querySelector(".agents [aria-selected=true]").scrollIntoView({ block: "nearest", inline: "center" });
+      var nb = nc.querySelector("#box"); if (draft) { nb.value = draft; nb.oninput(); } if (had) nb.focus({ preventScroll: true });
+    }; });
   }
+  // Keyboard (owner 29.11.2026: chat and keyboard must open perfectly): the chat is exactly as high as the visible part of
+  // the screen, so the box sits right on the keyboard and the last message stays in view.
+  function vvFit() {
+    var c = app.querySelector(".chat:not(.pane)"), v = window.visualViewport; if (!c) return;
+    if (v) { c.style.height = v.height + "px"; c.style.transform = v.offsetTop ? "translateY(" + v.offsetTop + "px)" : ""; }
+    var m = c.querySelector(".msgs"); if (m && m._stick !== false) m.scrollTop = m.scrollHeight;
+  }
+  if (window.visualViewport) { visualViewport.addEventListener("resize", vvFit); visualViewport.addEventListener("scroll", vvFit); }
   function chatScreen() {
     app.innerHTML = chatHtml(false);
     bindChat(app);
-    drawChat(true);
+    vvFit();
+    drawChat(true, true);
     pullChat();
     chatTimer = setInterval(pullChat, 3000);
   }
   function pullChat() {
     rpc("team_chat", { p_token: token, p_after: 0 }).then(function (list) { var changed = JSON.stringify(list) !== JSON.stringify(chat); chat = list || []; if (data) data.unread = 0; if (changed) drawChat(true); }).catch(function () {});
   }
-  function drawChat(scroll) {
+  function drawChat(scroll, fresh) {
     var box = document.getElementById("msgs"); if (!box) return;
-    if (!chat.length) { box.innerHTML = '<div class="empty">' + esc(t("chat_empty")) + "</div>"; return; }
-    var last = chat[chat.length - 1];
-    var lastDay = "";
-    box.innerHTML = chat.map(function (m) {
-      var me = m.sender === "employee", dk = String(new Date(m.at).toDateString()), sep = "";
-      if (dk !== lastDay) { lastDay = dk; sep = '<div class="muted small" style="align-self:center;margin:8px 0 2px;font-weight:700">' + esc(dayLabel(new Date(m.at))) + "</div>"; }
-      return sep + '<div class="msg ' + (me ? "me" : "them" + (m.sender === "owner" ? " owner" : "")) + '">' + (me ? "" : '<span class="who">' + esc(m.sender === "owner" ? t("owner") : t("agent")) + "</span>") +
-        esc(m.body) + '<span class="at">' + esc(clock(m.at)) + "</span></div>";
-    }).join("") + (last.sender === "employee" ? '<div class="typing">' + esc(t("typing")) + "</div>" : "");
-    if (scroll) box.scrollTop = box.scrollHeight;
+    var a = agOf(chatWith), list = chat.filter(function (m) { return threadOf(m) === chatWith; });
+    if (fresh) { box.classList.remove("swap"); void box.offsetWidth; box.classList.add("swap"); }
+    if (!list.length) { box.innerHTML = '<div class="empty ag-intro"><div class="avatar ag big" aria-hidden="true">' + a.n[0] + "</div><b>" + esc(a.n + " · " + (a.r[lang] || a.r.de)) + "</b><div>" + esc(a.k === "lisa" ? t("chat_empty") : a.i[lang] || a.i.de) + '</div><div class="muted small" style="margin-top:10px">ⓘ ' + esc(t("ai_note").replace(/Lisa/g, a.n)) + "</div></div>"; markSeen(); return; }
+    var last = list[list.length - 1], lastDay = "", drawn = chatDrawn;
+    box.innerHTML = '<div class="small ainote" role="note">ⓘ ' + esc(t("ai_note").replace(/Lisa/g, a.n)) + "</div>" + list.map(function (m) {
+      var me = m.sender === "employee", dk = String(new Date(m.at).toDateString()), sep = "", nw = drawn && (m.id > drawn || m.id < 0);
+      if (dk !== lastDay) { lastDay = dk; sep = '<div class="muted small daysep">' + esc(dayLabel(new Date(m.at))) + "</div>"; }
+      var who = m.sender === "owner" ? t("owner") : a.k === "lisa" ? t("agent") : a.n + " (AI)";
+      return sep + '<div class="msg ' + (me ? "me" : "them" + (m.sender === "owner" ? " owner" : "")) + (nw ? " new" : "") + '">' + (me ? "" : '<span class="who">' + esc(who) + "</span>") +
+        esc(cleanBody(m)) + '<span class="at">' + esc(clock(m.at)) + "</span></div>";
+    }).join("") + (last.sender === "employee" ? '<div class="typing"><span>' + esc(px("typing", a.n)) + "</span><i></i><i></i><i></i></div>" : "");
+    chatDrawn = Math.max(chatDrawn, list.reduce(function (x, m) { return Math.max(x, m.id); }, 0)) || 1;
+    if (scroll || box._stick !== false) box.scrollTop = box.scrollHeight;
+    markSeen();
+    var bar = box.parentNode.querySelector(".agents");
+    if (bar) AG.forEach(function (x) { var b = bar.querySelector('[data-ag="' + x.k + '"]'), d = b && b.querySelector(".dot"), n = x.k === chatWith ? 0 : threadUnread(x.k);
+      if (!b) return; if (n && !d) { d = document.createElement("em"); d.className = "dot"; b.appendChild(d); } if (d) { if (n) d.textContent = n; else d.remove(); } });
   }
   function sendChat(text) {
-    chat = chat.concat([{ id: -1, at: new Date().toISOString(), sender: "employee", body: text }]); drawChat(true);
-    rpc("team_send", { p_token: token, p_body: text }).then(function (list) { chat = list || chat; drawChat(true); })
+    var body = chatWith === "lisa" ? text : "[@" + chatWith + "] " + text;
+    chat = chat.concat([{ id: -1, at: new Date().toISOString(), sender: "employee", body: body }]); drawChat(true);
+    rpc("team_send", { p_token: token, p_body: body }).then(function (list) { chat = list || chat; drawChat(true); })
       .catch(function (e) { toast(e.message); chat = chat.filter(function (m) { return m.id !== -1; }); drawChat(true); });
   }
 
@@ -2055,6 +2180,7 @@
       '<a class="row tap" style="color:inherit;text-decoration:none" href="https://wa.me/4915777104912" target="_blank" rel="noopener"><span class="grow t">WhatsApp</span>›</a></div>';
     h += "<h2>" + esc(t("policy")) + '</h2><div class="card"><p style="margin:0;line-height:1.45">' + esc(t("policy_text")) + "</p></div>";
     if (/iPhone|iPad/.test(navigator.userAgent) && !navigator.standalone) h += '<div class="card"><b>' + esc(t("install")) + '</b><div class="muted small">' + esc(t("install_ios")) + "</div></div>";
+    h += pushRow();
     h += '<div class="card" style="padding:4px 14px"><button class="row tap" style="width:100%;text-align:left" id="cpin"><span class="grow t">🔑 ' + esc(t("cp_btn")) + "</span>›</button></div>";
     return h + '<div style="margin-top:18px"><button class="btn ghost" id="signout">' + esc(t("signout")) + '</button></div><p class="muted small" style="text-align:center;margin-top:18px">© Transfer</p>';
   }
@@ -2421,8 +2547,9 @@
         if (fn === "team_chat") return ok(msgs.slice());
         if (fn === "team_send") {
           msgs.push({ id: msgs.length + 1, at: new Date().toISOString(), sender: "employee", body: a.p_body });
+          var dm = /^\[@(jonas|daniel|tobias)\]/.exec(a.p_body || ""), dh = { jonas: "Jonas (Buchhaltung, KI): ", daniel: "Daniel (Fahrzeuge, KI): ", tobias: "Tobias (Kunden & Fahrten, KI): " };
           setTimeout(function () { msgs.push({ id: msgs.length + 1, at: new Date().toISOString(), sender: "agent",
-            body: "(Beispiel) Du hast noch 7 Urlaubstage in diesem Jahr. Deine nächste Schicht: " + dateLabel(d(0)) + " 15:00 – 21:30." }); }, 2500);
+            body: dm ? dh[dm[1]] + "(Beispiel) Erledigt – ich habe es geprüft und melde mich, falls noch etwas fehlt." : "(Beispiel) Du hast noch 7 Urlaubstage in diesem Jahr. Deine nächste Schicht: " + dateLabel(d(0)) + " 15:00 – 21:30." }); }, 2500);
           return ok(msgs.slice());
         }
         if (fn === "team_receipts") return ok(demoReceipts);
