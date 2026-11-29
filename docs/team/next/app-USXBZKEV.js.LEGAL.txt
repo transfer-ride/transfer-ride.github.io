@@ -1,9 +1,18 @@
 Bundled license information:
 
 lit-html/lit-html.js:
+lit-html/directive.js:
+lit-html/directives/repeat.js:
   /**
    * @license
    * Copyright 2017 Google LLC
+   * SPDX-License-Identifier: BSD-3-Clause
+   */
+
+lit-html/directive-helpers.js:
+  /**
+   * @license
+   * Copyright 2020 Google LLC
    * SPDX-License-Identifier: BSD-3-Clause
    */
 
