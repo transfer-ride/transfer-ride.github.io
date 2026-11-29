@@ -189,9 +189,9 @@ html.wide { --lw: 50%; }
 @media (horizontal-viewport-segments: 2) { html.wide { --lw: env(viewport-segment-width 0 0, 50%); } }
 .xclose { display: none; }
 html.wide .screen { width: 100%; max-width: none; margin: 0; padding-bottom: calc(84px + var(--safe-b)); transition: width .22s ease; }
-html.wide .screen > * { max-width: 720px; margin-left: auto; margin-right: auto; }
+html.wide .screen > * { max-width: none; margin-left: 0; margin-right: 0; } /* open fold: edge to edge, no empty sides (owner 29.11.2026) */
 html.wide.has-side .screen { width: var(--lw); }
-html.wide.has-side .screen > * { max-width: 600px; }
+html.wide.has-side .screen > * { max-width: none; }
 html.wide .tabs { right: auto; width: 100%; }
 html.wide.has-side .tabs { width: var(--lw); }
 html.wide .rpane { position: fixed; top: 0; bottom: 0; right: 0; left: var(--lw); z-index: 30;
@@ -201,7 +201,7 @@ html.wide .rpane .chat-head { padding-left: 20px; }
 html.wide .rpane .msg { max-width: 86%; }
 html.wide .xclose { display: grid; font-size: 18px; font-weight: 700; }
 html.wide .rpane.detail .screen { width: auto; height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: calc(var(--safe-t) + 12px) 20px 24px; }
-html.wide .rpane.detail .screen > * { max-width: 640px; }
+html.wide .rpane.detail .screen > * { max-width: none; }
 html.wide .rpane.detail .top + div[style*="overflow-x"] { display: none; } /* names are already in the list on the left */
 html.wide main [data-tm][aria-current="true"] { background: var(--mint-soft); border-radius: 12px; }
 /* Forms and receipts open as the right half, not as a sheet from below; the left half stays usable. */
@@ -260,3 +260,5 @@ b.ok { color: var(--deep, #1f9d6a); }
 /* Chat open on a phone: the page under it never scrolls (keyboard used to push the whole screen up, 29.11.2026). */
 html.chat-open, html.chat-open body { overflow: hidden; overscroll-behavior: none; }
 .pinmask { border: 0; background: var(--line); color: inherit; font: inherit; font-weight: 700; letter-spacing: 2px; border-radius: 6px; padding: 0 6px; }
+/* Open fold, nothing opened on the right: Home cards use the width (two columns of tiles). */
+html.wide:not(.has-side) .actions { grid-template-columns: repeat(6, minmax(0, 1fr)); }

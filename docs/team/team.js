@@ -667,7 +667,11 @@
   // phone language, until they pick one by hand in the app.
   function nativeLang() {
     var n = data && data.profile && data.profile.native_lang;
-    if (n && T[n] && n !== lang && load("team_lang_set") !== "1") { lang = n; store("team_lang", lang); document.documentElement.lang = lang; }
+    if (n && T[n] && n !== lang && load("team_lang_set") !== "1") {
+      lang = n; store("team_lang", lang); document.documentElement.lang = lang;
+      // the agents answer in the language stored on the server (chat, news, tasks, push)
+      if (token && !DEMO && (data.prefs || {}).lang !== n) rpc("team_prefs", { p_token: token, p_prefs: Object.assign({}, data.prefs || {}, { lang: n }) }).then(function (h) { if (h) data = h; }).catch(function () {});
+    }
   }
   function render() {
     nativeLang();
