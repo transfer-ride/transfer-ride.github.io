@@ -647,7 +647,7 @@
   function start() {
     stopTimers();
     if (!data) { var ch = cacheGet("home"); if (ch) { data = ch; receipts = receipts || cacheGet("rc"); render(); } }
-    refresh().then(function () { render(); pushEnable(false); if (/^#(chat-|team|home|tasks)/.test(location.hash)) openLink(location.hash); loadReceipts().then(function () { if (tab === "home" && !sheet) render(); }); homeTimer = setInterval(function () { refresh().then(function () { if (tab !== "chat" && !sheet && !typing()) render(); else tabsBadge(); }); }, 30000); })
+    refresh().then(function () { render(); pushEnable(false); if (/^#(chat-|team|home|tasks|task-|plan|requests|receipts|bills|cars|profile)/.test(location.hash)) openLink(location.hash); loadReceipts().then(function () { if (tab === "home" && !sheet) render(); }); homeTimer = setInterval(function () { refresh().then(function () { if (tab !== "chat" && !sheet && !typing()) render(); else tabsBadge(); }); }, 30000); })
       .catch(function (e) {
         if (!token) return;
         if (data && e.network) { stale = true; render(); clearTimeout(start.retry); start.retry = setTimeout(start, 20000); return; }
@@ -1774,7 +1774,8 @@
     var m = /^#?chat-(lisa|jonas|daniel|tobias)$/.exec(h || ""), tgt = (h || "").replace(/^#/, "");
     if (m) { chatWith = m[1]; chatDrawn = 0; go("chat"); }
     else if (tgt === "team" && isOwner()) go("team");
-    else if (tgt === "home" || tgt === "tasks") go("home");
+    else if (/^task-/.test(tgt)) { var key = decodeURIComponent(tgt.slice(5)); go("home"); (receipts ? Promise.resolve() : loadReceipts()).then(function () { taskSheet(key); }); }
+    else if (["home", "tasks", "plan", "requests", "receipts", "bills", "cars", "profile"].indexOf(tgt) >= 0 && (["bills", "cars"].indexOf(tgt) < 0 || isOwner())) go(tgt);
     else return;
     try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
   }
