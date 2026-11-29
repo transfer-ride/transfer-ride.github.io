@@ -180,3 +180,28 @@ textarea.in { min-height: 96px; resize: vertical; }
 /* While a sheet is open the page behind does not scroll; only the sheet does (iPhone/Android). */
 html.sheet-open, html.sheet-open body { overflow: hidden; }
 .scrim { touch-action: none; }
+
+/* Open foldable (Fold, iPhone Duo inner screen) and tablets: two panes split on the hinge.
+   Left half = the app as on a phone (tabs under it, sheets open over it), right half = Lisa's chat,
+   always open. On a flat Fold the halves meet at the crease, so nothing sits across it. */
+html.wide { --lw: 50%; }
+@media (min-width: 1100px) { html.wide { --lw: calc(100% - 440px); } }
+@media (horizontal-viewport-segments: 2) { html.wide { --lw: env(viewport-segment-width 0 0, 50%); } }
+html.wide .screen { width: var(--lw); max-width: none; margin: 0; padding-bottom: calc(84px + var(--safe-b)); }
+html.wide .screen > * { max-width: 600px; margin-left: auto; margin-right: auto; }
+html.wide .screen > .top { margin-top: 4px; margin-bottom: 18px; }
+html.wide .tabs { right: auto; width: var(--lw); }
+html.wide .rpane { position: fixed; top: 0; bottom: 0; right: 0; left: var(--lw); z-index: 30;
+  border-left: 1px solid var(--line); background: var(--bg); }
+html.wide .rpane .chat { height: 100%; max-width: none; }
+html.wide .rpane .chat-head { padding-left: 20px; }
+html.wide .rpane .msg { max-width: 86%; }
+html.wide .scrim { right: auto; width: var(--lw); }
+html.wide .sheet { right: auto; width: var(--lw); max-width: none; margin: 0; }
+html.wide .toast { left: calc(var(--lw) / 2); max-width: calc(var(--lw) - 32px); }
+@media (prefers-color-scheme: dark) { html.wide .rpane { background: var(--bg); } }
+html.wide .rpane.detail .screen { width: auto; height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: calc(var(--safe-t) + 12px) 20px 24px; }
+html.wide .rpane.detail .screen > * { max-width: 640px; }
+html.wide [data-qd], html.wide [data-tm] { cursor: pointer; }
+html.wide main [data-tm][aria-current="true"] { background: var(--mint-soft); border-radius: 12px; }
+html.wide .rpane.detail .top + div[style*="overflow-x"] { display: none; } /* names are already in the list on the left */
