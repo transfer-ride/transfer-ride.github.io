@@ -1,6 +1,6 @@
 /* © Transfer. Transfer Team offline helper: network first, the last good copy only when there is no internet.
    Only the app's own files under /team/ (no API calls, no personal data). One copy per file (query strings ignored). */
-var C = "team-v2";
+var C = "team-v3";
 self.addEventListener("install", function () { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== C; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));
@@ -30,7 +30,7 @@ self.addEventListener("push", function (e) {
   e.waitUntil(Promise.all([
     self.registration.showNotification(d.title || "Transfer Team", {
       body: d.body || "", tag: d.tag || "team", renotify: true, data: { url: url },
-      icon: "../assets/icon-192.png", badge: "../assets/icon-192.png", vibrate: [80, 40, 80],
+      icon: "../assets/icon-192.png", vibrate: [80, 40, 80],
     }),
     self.navigator && self.navigator.setAppBadge ? self.navigator.setAppBadge().catch(function () {}) : null,
   ]));
