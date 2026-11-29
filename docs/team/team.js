@@ -373,7 +373,7 @@
   function leaveOn(day) { return (data.leave || []).filter(function (l) { return l.status !== "rejected" && l.from <= day && l.to >= day; })[0]; }
 
   /* ---------------- Before you start: Personalfragebogen + documents (v38) ---------------- */
-  // Field list = the paper Personalfragebogen (hr/vertraege/…/KORB_Personalfragebogen.pdf), sections 1–8.
+  // Field list = the paper Personalfragebogen (in the HR folder), sections 1–8.
   // [key, German (official), English, Greek, type]  type: t text, d date, n number, e e-mail, yn yes/no, or "a|b|c" choice.
   var OBF = [
     ["1", "Persönliche Angaben", "Personal details", "Προσωπικά στοιχεία"],
