@@ -21,17 +21,25 @@
 #intro .w{position:relative;display:flex;align-items:flex-end;font:900 64px/1 "72-Black","72",system-ui,sans-serif;color:#fff;letter-spacing:-1px}
 #intro .w span{display:inline-block;opacity:0;transform:translateY(18px);animation:up .5s cubic-bezier(.2,.8,.2,1) forwards}
 #intro .w span:nth-child(2){animation-delay:.07s}#intro .w span:nth-child(3){animation-delay:.14s}#intro .w span:nth-child(4){animation-delay:.21s}
-#intro .d{position:absolute;right:-24px;bottom:6px;width:16px;height:16px;border-radius:50%;background:#3ddc84;transform:translateX(-62vw);animation:roll .85s .35s cubic-bezier(.3,.7,.3,1) forwards,drop .45s 1.2s cubic-bezier(.3,1.6,.5,1) forwards}
+#intro .d{position:absolute;right:-24px;bottom:6px;width:16px;height:16px;border-radius:50%;background:#3ddc84;transform:translate3d(-62vw,0,0);will-change:transform;backface-visibility:hidden;animation:roll .85s .35s cubic-bezier(.3,.7,.3,1) both,drop .45s 1.2s cubic-bezier(.3,1.6,.5,1) forwards}
 #intro .s{position:absolute;top:calc(50% + 52px);left:0;right:0;text-align:center;color:#7d8b85;font:600 13px/1 "72",system-ui,sans-serif;letter-spacing:.35em;opacity:0;animation:fade .5s .9s forwards}
 @keyframes up{to{opacity:1;transform:none}}
-@keyframes roll{0%{transform:translateX(-62vw) translateY(0) rotate(0)}60%{transform:translateX(-30px) translateY(-34px)}100%{transform:translateX(0) translateY(-34px)}}
-@keyframes drop{0%{transform:translateY(-34px)}70%{transform:translateY(2px) scale(1.15,.85)}100%{transform:translateY(0) scale(1)}}
+@keyframes roll{0%{transform:translate3d(-62vw,0,0)}60%{transform:translate3d(-30px,-34px,0)}100%{transform:translate3d(0,-34px,0)}}
+@keyframes drop{0%{transform:translate3d(0,-34px,0)}70%{transform:translate3d(0,2px,0) scale(1.15,.85)}100%{transform:translate3d(0,0,0) scale(1)}}
 @keyframes fade{to{opacity:1}}
 @media (prefers-reduced-motion:reduce){#intro .w span,#intro .d,#intro .s{animation:none;opacity:1;transform:none}}</style>
 </head>
 <body>
 <div id="intro" aria-hidden="true"><div class="w"><span>K</span><span>o</span><span>r</span><span>b</span><i class="d"></i></div><div class="s">MOBILITY</div></div>
 <div id="app"></div>
-<script type="module" src="app-KBASI6FI.js"></script>
+<link rel="modulepreload" href="app-XBNRIAQH.js">
+<script>
+/* The app (1 MB) is downloaded at once but started only after the dot has landed: on an iPhone running it
+   during the intro froze the dot (owner 30.11.2026). Reduced motion or a hidden intro start it at once. */
+window.__boot = Date.now();
+(function () { var go = function () { import("./app-XBNRIAQH.js").catch(function () { var s = document.createElement("script"); s.type = "module"; s.src = "app-XBNRIAQH.js"; document.body.appendChild(s); }); };
+  var calm = false; try { calm = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+  if (calm || document.visibilityState === "hidden") go(); else setTimeout(go, 1600); })();
+</script>
 </body>
 </html>
