@@ -266,19 +266,31 @@
   var app = document.getElementById("app");
   // Open foldable (Fold, iPhone Duo inner screen) or tablet: two panes, the app on the left half and
   // Lisa's chat always open on the right half, split on the hinge. Phones in landscape stay one pane.
-  var WIDE = window.matchMedia ? window.matchMedia("(min-width: 700px) and (min-height: 500px)") : { matches: false };
-  function wide() { return !!WIDE.matches; }
-  var sideChat = false;
-  function syncSide() { document.documentElement.classList.toggle("has-side", wide() && (!!sheet || !!document.querySelector(".rpane"))); }
-  function setWide() { document.documentElement.classList.toggle("wide", wide()); }
+  // Big screen = the device itself is big (open Fold inner screen, iPhone Duo inner screen, tablet): its SHORT side is
+  // at least 600 px and the window is at least 700 px wide. The height of the window is NOT used: the keyboard makes it
+  // smaller, and the layout used to flip while typing (bug 29.11.2026: writing a message broke the whole screen). Only a
+  // real change of width (fold/unfold, rotate) switches the layout; the keyboard never changes the width.
+  function bigScreen() { var a = window.screen || {}, small = Math.min(a.width || 0, a.height || 0); return window.innerWidth >= 700 && small >= 600; }
+  var wideNow = bigScreen();
+  function wide() { return wideNow; }
+  function setWide() { document.documentElement.classList.toggle("wide", wideNow); }
   setWide();
   (function () {
-    var onChange = function () {
-      setWide(); clearInterval(chatTimer); chatTimer = null; syncSide();
-      if (token && data && !document.querySelector(".pin")) { if (tab === "chat" && wide()) tab = "home"; render(); }
+    var t = null;
+    var check = function () {
+      clearTimeout(t);
+      t = setTimeout(function () {
+        var w = bigScreen();
+        if (w === wideNow) return;
+        wideNow = w; setWide(); clearInterval(chatTimer); chatTimer = null; syncSide();
+        if (token && data && !document.querySelector(".pin")) { if (tab === "chat" && wideNow) tab = "home"; render(); }
+      }, 250);
     };
-    if (WIDE.addEventListener) WIDE.addEventListener("change", onChange); else if (WIDE.addListener) WIDE.addListener(onChange);
+    window.addEventListener("resize", check);
+    window.addEventListener("orientationchange", check);
   })();
+  var sideChat = false;
+  function syncSide() { document.documentElement.classList.toggle("has-side", wide() && (!!sheet || !!document.querySelector(".rpane"))); }
   document.documentElement.lang = lang;
 
   /* ---------------- server ---------------- */
