@@ -24,6 +24,7 @@
 #intro .w span:nth-child(2){animation-delay:.07s}#intro .w span:nth-child(3){animation-delay:.14s}#intro .w span:nth-child(4){animation-delay:.21s}
 #intro .d{position:absolute;right:-24px;bottom:6px;width:16px;height:16px;border-radius:50%;background:#3ddc84;transform:translate3d(-62vw,0,0);will-change:transform;backface-visibility:hidden;animation:roll .85s .35s cubic-bezier(.3,.7,.3,1) both,drop .45s 1.2s cubic-bezier(.3,1.6,.5,1) forwards}
 #intro .s{position:absolute;top:calc(50% + 52px);left:0;right:0;text-align:center;color:#7d8b85;font:600 13px/1 "72",system-ui,sans-serif;letter-spacing:.35em;opacity:0;animation:fade .5s .9s forwards}
+#intro:not(.go) *{animation-play-state:paused!important}
 @keyframes up{to{opacity:1;transform:none}}
 @keyframes roll{0%{transform:translate3d(-62vw,0,0)}60%{transform:translate3d(-30px,-34px,0)}100%{transform:translate3d(0,-34px,0)}}
 @keyframes drop{0%{transform:translate3d(0,-34px,0)}70%{transform:translate3d(0,2px,0) scale(1.15,.85)}100%{transform:translate3d(0,0,0) scale(1)}}
@@ -38,10 +39,20 @@
    during the intro froze the dot (owner 30.11.2026). Reduced motion or a hidden intro start it at once. */
 window.__boot = Date.now();
 /* Download only (no parsing: Safari compiles a modulepreload on the main thread, which froze the dot); the import below then reads it from the cache. */
-try { fetch("app-74URUU74.js", { priority: "low", credentials: "same-origin" }).catch(function () {}); } catch (e) {}
-(function () { var go = function () { import("./app-74URUU74.js").catch(function () { var s = document.createElement("script"); s.type = "module"; s.src = "app-74URUU74.js"; document.body.appendChild(s); }); };
+try { fetch("app-LWNWDSJM.js", { priority: "low", credentials: "same-origin" }).catch(function () {}); } catch (e) {}
+/* The motion starts only once the phone really draws frames (two animation frames after the page shows): opening
+   from the iPhone home screen, iOS shows the page late and the first second of motion was lost (owner 30.11.2026).
+   The app itself starts 1.6 s after the motion began (after the dot has landed); reduced motion starts it at once. */
+(function () {
+  var started = false;
+  var run = function () { import("./app-LWNWDSJM.js").catch(function () { var s = document.createElement("script"); s.type = "module"; s.src = "app-LWNWDSJM.js"; document.body.appendChild(s); }); };
   var calm = false; try { calm = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-  if (calm || document.visibilityState === "hidden") go(); else setTimeout(go, 1600); })();
+  var begin = function () { if (started) return; started = true; var i = document.getElementById("intro"); if (i) i.classList.add("go"); window.__boot = Date.now(); if (calm) run(); else setTimeout(run, 1600); };
+  var kick = function () { requestAnimationFrame(function () { requestAnimationFrame(begin); }); };
+  if (document.visibilityState === "visible") kick();
+  else document.addEventListener("visibilitychange", function v() { if (document.visibilityState === "visible") { document.removeEventListener("visibilitychange", v); kick(); } });
+  setTimeout(begin, 2500); /* safety: never wait longer */
+})();
 </script>
 </body>
 </html>
