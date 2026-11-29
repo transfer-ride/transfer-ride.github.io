@@ -1,6 +1,6 @@
 /*! © Transfer. Alle Rechte vorbehalten. */
 /* Keeps the site's own files for when there is no signal. Bookings, maps and the driver feed always go to the network. */
-var CACHE = "transfer-v3";
+var CACHE = "transfer-v4";
 self.addEventListener("install", function (e) { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
@@ -9,13 +9,13 @@ self.addEventListener("activate", function (e) {
 });
 self.addEventListener("fetch", function (e) {
   var url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.origin !== location.origin || url.pathname.indexOf("/driver/") >= 0) return;
+  if (e.request.method !== "GET" || url.origin !== location.origin || url.pathname.indexOf("/driver/") >= 0 || url.pathname.indexOf("/app/") >= 0 || /\.apk$/.test(url.pathname)) return;
   // Network first, so a new version shows at once; the saved copy only when offline.
   e.respondWith(fetch(e.request).then(function (res) {
     if (res.ok) { var copy = res.clone(); caches.open(CACHE).then(function (c) { c.put(e.request, copy); }); }
     return res;
   }).catch(function () {
-    return caches.match(e.request).then(function (hit) { return hit || caches.match("./"); });
+    return caches.match(e.request).then(function (hit) { return hit || (e.request.mode === "navigate" ? caches.match("./") : Response.error()); });
   }));
 });
 

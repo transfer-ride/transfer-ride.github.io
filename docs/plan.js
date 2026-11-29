@@ -32,7 +32,7 @@
     r.dispatchEvent(new Event("change", { bubbles: true }));
   }
   function laterLabel() {
-    if (form.mode.value !== "later" || !form.date.value) return t("now");
+    if (form.mode.value !== "later" || !form.date.value || !form.time.value) return t("now");
     return new Date(form.date.value + "T" + form.time.value).toLocaleString(TEXT[lang].locale, { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
   }
   function render() {
@@ -74,12 +74,14 @@
     var hide = !list.length || (picked.to && form.to.value.trim());
     recentBox.hidden = hide;
     if (hide) return;
-    recentBox.innerHTML = '<p class="plan-recent-title">' + t("recent") + "</p>" + list.map(function (p, i) {
+    var html = '<p class="plan-recent-title">' + t("recent") + "</p>" + list.map(function (p, i) {
       var d = picked.from && p.lat != null ? km(picked.from, p) : null;
       var parts = p.text.split(",");
       return '<button type="button" class="plan-place" data-recent="' + i + '">' + PIN + '<span class="plan-place-t"><b>' + esc(parts[0]) + "</b><small>" +
         esc(parts.slice(1).join(",").trim()) + "</small></span>" + (d != null ? '<em>' + d.toFixed(1).replace(".", lang === "en" ? "." : ",") + " " + t("km") + "</em>" : "") + "</button>";
     }).join("");
+    // Rebuild only when something changed, so a tap in progress is never lost.
+    if (html !== recentBox._html) { recentBox._html = html; recentBox.innerHTML = html; }
   }
   recentBox.addEventListener("click", function (e) {
     var b = e.target.closest("[data-recent]");

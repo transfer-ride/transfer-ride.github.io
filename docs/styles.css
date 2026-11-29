@@ -565,6 +565,8 @@ body.riding .hero-grid > .card { grid-column: 1; grid-row: auto; animation: ride
 /* "Transfer as an app" hint (install.js): slides up from the bottom, above the safe area. */
 .ins { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 30; display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 14px; background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 18px 50px rgba(0,0,0,.55); transform: translateY(140%); opacity: 0; transition: transform .45s var(--ease), opacity .3s; max-width: 520px; margin: 0 auto; }
 .ins.on { transform: none; opacity: 1; }
+/* Above the bottom price bar, never over "Fahrt anfragen". */
+body:has(#sticky:not([hidden])) .ins { bottom: calc(84px + env(safe-area-inset-bottom)); }
 .ins img { border-radius: 11px; flex: none; }
 .ins-txt { display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 1.35; flex: 1; min-width: 0; }
 .ins-txt strong { font-size: 15px; }

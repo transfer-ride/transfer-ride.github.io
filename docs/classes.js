@@ -68,7 +68,7 @@
         '<span class="cls-price">' + money(price) + "</span></button>";
     }).join("");
     chosen = keep;
-    var when = later && form.date.value ? t("planned").replace("{d}", new Date(form.date.value + "T" + form.time.value)
+    var when = later && form.date.value && form.time.value ? t("planned").replace("{d}", new Date(form.date.value + "T" + form.time.value)
       .toLocaleString(TEXT[lang].locale, { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })) : t("now");
     box.innerHTML = '<p class="cls-title">' + t("title") + "</p>" + rows +
       '<p class="cls-car-note">' + t("vehicle") + "</p>" +
@@ -106,7 +106,7 @@
     if (e.target.closest(".cls-now")) { setMode("asap"); laterRow.hidden = true; return; }
     if (e.target.closest(".cls-choose")) {
       // Name and phone are the last step; with both filled in, the request goes out at once.
-      if (form.name.value.trim() && form.phone.value.trim()) form.requestSubmit();
+      if (form.name.value.trim() && form.phone.value.trim()) { if (form.requestSubmit) form.requestSubmit(); else document.getElementById("send").click(); }
       else askContact();
     }
   });

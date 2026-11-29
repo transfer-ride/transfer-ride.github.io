@@ -151,7 +151,7 @@
 
   function driverOptions(sel) {
     return data.drivers.filter(function (d) { return d.active; }).map(function (d) {
-      return '<option value="' + d.id + '"' + (sel === d.id ? " selected" : "") + ">" + esc(d.name) + (d.online ? " ●" : "") + (d.ride ? " (" + t("s_" + d.ride) + ")" : "") + "</option>";
+      return '<option value="' + d.id + '"' + (sel != null && String(sel) === String(d.id) ? " selected" : "") + ">" + esc(d.name) + (d.online ? " ●" : "") + (d.ride ? " (" + t("s_" + d.ride) + ")" : "") + "</option>";
     }).join("");
   }
 
@@ -159,7 +159,9 @@
     var box = $("open-list");
     // Keep a selection the dispatcher is making while the list refreshes.
     var keep = {}; box.querySelectorAll("select").forEach(function (s) { keep[s.getAttribute("data-id")] = s.value; });
-    if (box.contains(document.activeElement) && document.activeElement.tagName === "SELECT") return;
+    // While a driver list is open, wait; at most 15 s, so new requests never stay hidden.
+    if (box.contains(document.activeElement) && document.activeElement.tagName === "SELECT" && Date.now() - (renderOpen.held || (renderOpen.held = Date.now())) < 15000) return;
+    renderOpen.held = 0;
     box.innerHTML = data.open.length ? data.open.map(function (b) {
       var age = mins(b.created_at);
       return '<div class="item" data-detail="' + b.id + '"><div class="r"><b>' + esc(b.name) + '</b><span class="price">' + money(b.price) + "</span></div>" +
@@ -207,7 +209,7 @@
 
   /* ---------- Map ---------- */
   function initMap() {
-    map = new maplibregl.Map({ container: "map", style: "https://tiles.openfreemap.org/styles/dark", center: [8.68, 50.11], zoom: 10, attributionControl: { compact: true } });
+    map = new maplibregl.Map({ container: "map", style: "https://tiles.openfreemap.org/styles/dark", center: [9.18, 48.78], zoom: 10, attributionControl: { compact: true } });
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
   }
   var fitted = false;
@@ -333,7 +335,7 @@
       var q = pf[k].value.trim();
       if (q.length < 3) { box.innerHTML = ""; return; }
       tm = setTimeout(function () {
-        fetch("https://photon.komoot.io/api/?limit=6&lang=de&lat=50.11&lon=8.68&q=" + encodeURIComponent(q)).then(function (r) { return r.json(); }).then(function (j) {
+        fetch("https://photon.komoot.io/api/?limit=6&lang=de&lat=48.78&lon=9.18&q=" + encodeURIComponent(q)).then(function (r) { return r.json(); }).then(function (j) {
           box.innerHTML = "";
           (j.features || []).forEach(function (f) {
             var p = f.properties, label = [p.name, [p.street, p.housenumber].filter(Boolean).join(" "), [p.postcode, p.city].filter(Boolean).join(" ")]

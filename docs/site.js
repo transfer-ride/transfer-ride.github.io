@@ -370,21 +370,21 @@ var TEXT = {
     copied: "Kopiert", offerNote: "Nur Angebot gewünscht, noch keine feste Fahrt.", wSearch: "Wir suchen einen Fahrer …", wSearchSub: "Bleiben Sie auf dieser Seite. Sobald ein Fahrer annimmt, sehen Sie ihn hier.", wLeft: "Noch {m}:{s} Min.", wLater: "Anfrage eingegangen", wLaterSub: "Sobald ein Fahrer Ihre Fahrt annimmt, sehen Sie es hier. Bei Fragen rufen wir Sie unter {phone} an.", wAccepted: "{name} hat Ihre Fahrt angenommen", wComing: "{name} ist unterwegs zu Ihnen", wEta: "Ankunft in ca. {n} Min.", wArrived: "{name} ist da", wArrivedSub: "Ihr Fahrer wartet am Abholort.", wPicked: "Gute Fahrt!", wDone: "Wie war Ihre Fahrt, {name}?", wThanks: "Danke für Ihre Bewertung.", wExpired: "Gerade ist kein Fahrer frei", wExpiredSub: "Rufen Sie uns an oder schreiben Sie uns, wir finden eine Lösung.", wCancelled: "Fahrt storniert", wNoShow: "Fahrt beendet: Sie waren nach 5 Minuten Wartezeit nicht am Abholort. Wartegebühr: {fee}.", wDriverCancelled: "Ihr Fahrer musste die Fahrt absagen. Bitte fragen Sie neu an oder rufen Sie uns an.", wCancelAsk: "Fahrt wirklich stornieren?", wPlate: "Kennzeichen", name: "Name", phone: "Telefon", sending: "Wird gesendet …", sentText: "Danke, {name}. Wir melden uns in wenigen Minuten unter {phone} und bestätigen Ihre Fahrt.", sendFail: "Die Anfrage konnte nicht gesendet werden. Wir öffnen WhatsApp, damit sie trotzdem ankommt.", request: "Fahrtanfrage", from: "Abholung", to: "Ziel", date: "Datum", time: "Uhrzeit", people: "Personen", flight: "Flug", childseat: "Kindersitz gewünscht", price: "Angezeigter Preis", flightLive: "Live-Status", payLabel: "Bezahlung", payNames: { cash: "Bar im Fahrzeug", card: "Karte im Fahrzeug", online: "Online vorab" }, payLink: "Zahllink", pdfTitle: "Angebot für Ihre Fahrt", pdfNo: "Nr.", pdfMade: "Erstellt am", pdfKm: "Strecke", pdfMin: "Fahrzeit", pdfFare: "Fahrpreis", pdfPark: "Parken", pdfNote: "Unverbindliches Angebot, Endpreis inkl. MwSt. Die Fahrt gilt, sobald ein Fahrer sie angenommen hat. Den Beleg über die gefahrene Fahrt erhalten Sie nach der Fahrt.", pdfLegal: "Mietwagen mit Fahrer nach § 49 Abs. 4 PBefG", 
     finalPrice: "Endpreis inkl. MwSt., mit dem aktuellen Verkehr.", finalPriceLater: "Endpreis inkl. MwSt., mit dem üblichen Verkehr zu dieser Uhrzeit.", noDelay: "frei", peakMsg: "Stoßzeit-Zuschlag enthalten.", longNote: "Bei langen Strecken machen wir Ihnen gern ein besseres Angebot. Schreiben Sie uns.", longMsg: "Lange Strecke: Ich freue mich über ein Angebot.", parcelService: "Service: Pakettransport (kein Fahrgast)", parkWish: "Auto parken, solange ich weg bin", until: "bis", parkLine: "{n} Tage × 7 € = {sum}", total: "Gesamt", delay: "+{n} Min.", whenLabel: "Zeit", asap: "So früh wie möglich",
     demo: "Vorschau: Beispieltarif ohne Verkehrsdaten.", working: "Route wird berechnet", failed: "Den Preis nennen wir Ihnen auf WhatsApp.", noAddress: "Adresse nicht gefunden. Bitte prüfen Sie die Eingabe.",
-    tooFar: "Für so lange Strecken machen wir Ihnen ein Angebot auf WhatsApp.", noLocation: "Ihr Standort ist nicht verfügbar. Bitte geben Sie die Adresse ein.", myLocation: "Mein Standort", minutes: "Min.", locale: "de-DE"
+    tooFar: "Für so lange Strecken machen wir Ihnen ein Angebot auf WhatsApp.", noLocation: "Ihr Standort ist nicht verfügbar. Bitte geben Sie die Adresse ein.", pastTime: "Diese Uhrzeit ist schon vorbei. Bitte wählen Sie eine spätere Zeit.", myLocation: "Mein Standort", minutes: "Min.", locale: "de-DE"
   },
   en: {
     greet: "Hello,", biz: "Hello, we are interested in rides for our company.", bizReq: "Company account request with monthly invoice", company: "Company", contact: "Contact person", email: "Email", rides: "Rides per month",
     copied: "Copied", offerNote: "Only an offer wanted, no fixed ride yet.", wSearch: "Looking for a driver …", wSearchSub: "Stay on this page. As soon as a driver accepts, you see them here.", wLeft: "{m}:{s} min left.", wLater: "Request received", wLaterSub: "As soon as a driver accepts your ride, you see it here. If we have questions we call you at {phone}.", wAccepted: "{name} accepted your ride", wComing: "{name} is on the way to you", wEta: "Arriving in about {n} min.", wArrived: "{name} is here", wArrivedSub: "Your driver is waiting at the pick-up point.", wPicked: "Enjoy your ride!", wDone: "How was your ride, {name}?", wThanks: "Thank you for your rating.", wExpired: "No driver is free right now", wExpiredSub: "Call or message us and we will find a solution.", wCancelled: "Ride cancelled", wNoShow: "Ride ended: you were not at the pick-up after 5 minutes of waiting. Waiting fee: {fee}.", wDriverCancelled: "Your driver had to cancel the ride. Please request again or call us.", wCancelAsk: "Cancel this ride?", wPlate: "Plate", name: "Name", phone: "Phone", sending: "Sending …", sentText: "Thank you, {name}. We will get back to you at {phone} within a few minutes to confirm your ride.", sendFail: "The request could not be sent. We are opening WhatsApp so it still reaches us.", request: "Ride request", from: "Pick-up", to: "Destination", date: "Date", time: "Time", people: "People", flight: "Flight", childseat: "Child seat needed", price: "Price shown", flightLive: "live status", payLabel: "Payment", payNames: { cash: "Cash in the car", card: "Card in the car", online: "Online in advance" }, payLink: "Pay link", pdfTitle: "Offer for your ride", pdfNo: "No.", pdfMade: "Created on", pdfKm: "Distance", pdfMin: "Driving time", pdfFare: "Fare", pdfPark: "Parking", pdfNote: "Non-binding offer, final price including VAT. Your ride is booked once a driver accepts it. You receive the receipt for the ride after the ride.", pdfLegal: "Private hire with driver under sec. 49 (4) PBefG", 
     finalPrice: "Final price including VAT, with current traffic.", finalPriceLater: "Final price including VAT, with the usual traffic at this hour.", noDelay: "clear", peakMsg: "Rush hour surcharge included.", longNote: "For long trips we are happy to make you a better offer. Message us.", longMsg: "Long trip: I would welcome an offer.", parcelService: "Service: parcel transport (no passenger)", parkWish: "Park my car while I am away", until: "until", parkLine: "{n} days × 7 € = {sum}", total: "Total", delay: "+{n} min", whenLabel: "Time", asap: "As soon as possible",
     demo: "Preview: sample tariff without traffic data.", working: "Calculating your route", failed: "We will send you the price on WhatsApp.", noAddress: "Address not found. Please check what you entered.",
-    tooFar: "For trips this long we make you an individual offer on WhatsApp.", noLocation: "Your location is not available. Please enter the address.", myLocation: "My location", minutes: "min", locale: "en-GB"
+    tooFar: "For trips this long we make you an individual offer on WhatsApp.", noLocation: "Your location is not available. Please enter the address.", pastTime: "This time has already passed. Please pick a later time.", myLocation: "My location", minutes: "min", locale: "en-GB"
   },
   el: {
     greet: "Γεια σας,", biz: "Γεια σας, μας ενδιαφέρουν διαδρομές για την εταιρεία μας.", bizReq: "Αίτημα εταιρικού λογαριασμού με μηνιαίο τιμολόγιο", company: "Εταιρεία", contact: "Υπεύθυνος", email: "Email", rides: "Διαδρομές τον μήνα",
     copied: "Αντιγράφηκε", offerNote: "Μόνο προσφορά, όχι ακόμα σταθερή διαδρομή.", wSearch: "Ψάχνουμε οδηγό …", wSearchSub: "Μείνετε σε αυτή τη σελίδα. Μόλις τη δεχτεί οδηγός, θα τον δείτε εδώ.", wLeft: "Απομένουν {m}:{s} λεπτά.", wLater: "Το αίτημα ελήφθη", wLaterSub: "Μόλις κάποιος οδηγός δεχτεί τη διαδρομή, θα το δείτε εδώ. Για ερωτήσεις θα σας καλέσουμε στο {phone}.", wAccepted: "Ο/Η {name} δέχτηκε τη διαδρομή σας", wComing: "Ο/Η {name} έρχεται προς εσάς", wEta: "Άφιξη σε περίπου {n} λεπτά.", wArrived: "Ο/Η {name} έφτασε", wArrivedSub: "Ο οδηγός σας περιμένει στο σημείο παραλαβής.", wPicked: "Καλό ταξίδι!", wDone: "Πώς ήταν η διαδρομή σας, {name};", wThanks: "Ευχαριστούμε για την αξιολόγηση.", wExpired: "Αυτή τη στιγμή δεν υπάρχει διαθέσιμος οδηγός", wExpiredSub: "Καλέστε μας ή γράψτε μας και θα βρούμε λύση.", wCancelled: "Η διαδρομή ακυρώθηκε", wNoShow: "Η διαδρομή έληξε: δεν ήσασταν στο σημείο μετά από 5 λεπτά αναμονής. Χρέωση αναμονής: {fee}.", wDriverCancelled: "Ο οδηγός χρειάστηκε να ακυρώσει. Ζητήστε ξανά ή καλέστε μας.", wCancelAsk: "Να ακυρωθεί η διαδρομή;", wPlate: "Πινακίδα", name: "Όνομα", phone: "Τηλέφωνο", sending: "Αποστολή …", sentText: "Ευχαριστούμε, {name}.", sendFail: "Το αίτημα δεν στάλθηκε. Ανοίγουμε το WhatsApp για να φτάσει σε εμάς.", request: "Αίτημα διαδρομής", from: "Παραλαβή", to: "Προορισμός", date: "Ημερομηνία", time: "Ώρα", people: "Άτομα", flight: "Πτήση", childseat: "Χρειάζομαι παιδικό κάθισμα", price: "Τιμή που εμφανίστηκε", flightLive: "ζωντανά", payLabel: "Πληρωμή", payNames: { cash: "Μετρητά στο αυτοκίνητο", card: "Κάρτα στο αυτοκίνητο", online: "Online από πριν" }, payLink: "Σύνδεσμος πληρωμής", pdfTitle: "Προσφορά για τη διαδρομή σας", pdfNo: "Αρ.", pdfMade: "Δημιουργήθηκε", pdfKm: "Απόσταση", pdfMin: "Χρόνος", pdfFare: "Κόμιστρο", pdfPark: "Στάθμευση", pdfNote: "Μη δεσμευτική προσφορά, τελική τιμή με ΦΠΑ. Η διαδρομή ισχύει μόλις τη δεχτεί οδηγός. Την απόδειξη τη λαμβάνετε μετά τη διαδρομή.", pdfLegal: "Ενοικιαζόμενο όχημα με οδηγό κατά § 49 (4) PBefG",
     finalPrice: "Τελική τιμή με ΦΠΑ, με την τρέχουσα κίνηση.", finalPriceLater: "Τελική τιμή με ΦΠΑ, με τη συνηθισμένη κίνηση εκείνης της ώρας.", noDelay: "ελεύθερη", peakMsg: "Περιλαμβάνεται προσαύξηση ώρας αιχμής.", longNote: "Για μεγάλες αποστάσεις σας κάνουμε ευχαρίστως καλύτερη προσφορά. Γράψτε μας.", longMsg: "Μεγάλη απόσταση: θα ήθελα μια προσφορά.", parcelService: "Υπηρεσία: μεταφορά δέματος (χωρίς επιβάτη)", parkWish: "Στάθμευση του αυτοκινήτου όσο λείπω", until: "έως", parkLine: "{n} μέρες × 7 € = {sum}", total: "Σύνολο", delay: "+{n} λεπ.", whenLabel: "Ώρα", asap: "Το συντομότερο",
     demo: "Προεπισκόπηση: δείγμα τιμής χωρίς στοιχεία κίνησης.", working: "Υπολογισμός διαδρομής", failed: "Την τιμή θα σας τη στείλουμε στο WhatsApp.", noAddress: "Η διεύθυνση δεν βρέθηκε. Ελέγξτε τι γράψατε.",
-    tooFar: "Για τόσο μεγάλες αποστάσεις σας κάνουμε προσφορά στο WhatsApp.", noLocation: "Η τοποθεσία σας δεν είναι διαθέσιμη. Πληκτρολογήστε τη διεύθυνση.", myLocation: "Η τοποθεσία μου", minutes: "λεπ.", locale: "el-GR"
+    tooFar: "Για τόσο μεγάλες αποστάσεις σας κάνουμε προσφορά στο WhatsApp.", noLocation: "Η τοποθεσία σας δεν είναι διαθέσιμη. Πληκτρολογήστε τη διεύθυνση.", pastTime: "Αυτή η ώρα έχει ήδη περάσει. Διαλέξτε μια μεταγενέστερη ώρα.", myLocation: "Η τοποθεσία μου", minutes: "λεπ.", locale: "el-GR"
   }
 };
 
@@ -464,17 +464,41 @@ function copy(text) {
 
 /* Price */
 
+// Wall clock in Stuttgart, whatever time zone the visitor's phone is set to.
+function berlinClock(ms) {
+  var parts = {};
+  try {
+    new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+      .formatToParts(new Date(ms)).forEach(function (x) { parts[x.type] = x.value; });
+  } catch (e) {
+    var d = new Date(ms), pad = function (n) { return String(n).padStart(2, "0"); };
+    parts = { year: String(d.getFullYear()), month: pad(d.getMonth() + 1), day: pad(d.getDate()), hour: pad(d.getHours()), minute: pad(d.getMinutes()) };
+  }
+  var hour = parts.hour === "24" ? "00" : parts.hour;
+  return { date: parts.year + "-" + parts.month + "-" + parts.day, time: hour + ":" + parts.minute };
+}
+
+// Start of the ride as Stuttgart date and time ("YYYY-MM-DD", "HH:MM").
 function rideStart() {
-  if (form.mode.value === "later" && form.date.value && form.time.value) return new Date(form.date.value + "T" + form.time.value + ":00");
-  return new Date();
+  if (form.mode.value === "later" && form.date.value && form.time.value) return { date: form.date.value, time: form.time.value };
+  return berlinClock(Date.now());
 }
 
 // True when the ride starts in a rush hour window.
 function isPeak() {
   var p = CONFIG.pricing.peak, when = rideStart();
-  if (!p || p.days.indexOf(when.getDay()) < 0) return false;
-  var hm = ("0" + when.getHours()).slice(-2) + ":" + ("0" + when.getMinutes()).slice(-2);
+  // Noon UTC of that calendar day gives its weekday in any time zone.
+  var day = new Date(when.date + "T12:00:00Z").getUTCDay();
+  if (!p || p.days.indexOf(day) < 0) return false;
+  var hm = when.time;
   return p.windows.some(function (w) { return hm >= w[0] && hm < w[1]; });
+}
+
+// A scheduled ride must start at least 10 minutes from now (Stuttgart time).
+function inPast() {
+  if (form.mode.value !== "later" || !form.date.value || !form.time.value) return false;
+  var soon = berlinClock(Date.now() + 10 * 60000);
+  return form.date.value + "T" + form.time.value < soon.date + "T" + soon.time;
 }
 
 function trafficDelay(t) {
@@ -517,7 +541,7 @@ function showPrice() {
     document.getElementById("q-total").textContent = money(fare + park.sum);
   }
   var note = trip.demo ? t.demo : (later ? t.finalPriceLater : t.finalPrice);
-  if (trip.km > CONFIG.pricing.longKm) note += " " + t.longNote;
+  if (trip.km >= CONFIG.pricing.longKm) note += " " + t.longNote;
   document.getElementById("price-note").textContent = note;
   document.getElementById("sticky-price").textContent = money(fare + (park ? park.sum : 0));
   stickySync();
@@ -527,8 +551,8 @@ function showPrice() {
 // Parking while away: whole days from the ride day to the return day, at least one.
 function parkingCost() {
   if (!form.parking.checked || !form.returnDate.value) return null;
-  var start = form.mode.value === "later" && form.date.value ? form.date.value : new Date().toISOString().slice(0, 10);
-  var days = Math.max(1, Math.round((new Date(form.returnDate.value) - new Date(start)) / 86400000));
+  var start = form.mode.value === "later" && form.date.value ? form.date.value : berlinClock(Date.now()).date;
+  var days = Math.max(1, Math.round((new Date(form.returnDate.value + "T12:00:00Z") - new Date(start + "T12:00:00Z")) / 86400000));
   return { days: days, sum: days * CONFIG.pricing.parkingPerDay };
 }
 
@@ -1017,7 +1041,9 @@ Array.prototype.forEach.call(form.elements.mode, function (radio) {
   });
 });
 
-document.getElementById("locate").addEventListener("click", function () {
+document.getElementById("locate").addEventListener("click", function (e) {
+  var auto = !e.isTrusted || document.getElementById("locate").dataset.auto === "1";
+  document.getElementById("locate").dataset.auto = "";
   var fail = function () { statusEl.textContent = TEXT[lang].noLocation; };
   if (!navigator.geolocation) { fail(); return; }
   navigator.geolocation.getCurrentPosition(function (pos) {
@@ -1025,8 +1051,12 @@ document.getElementById("locate").addEventListener("click", function () {
     var place = { label: TEXT[lang].myLocation, lat: lat, lon: lon };
     fetch(CONFIG.services.reverse + "?lat=" + lat + "&lon=" + lon + "&lang=" + (lang === "de" ? "de" : "en")).then(function (r) { return r.json(); }).then(function (data) {
       if (data.features && data.features[0]) place.label = labelOf(data.features[0].properties);
-    }).catch(function () {}).then(function () { choose("from", place); });
-  }, fail, { timeout: 8000 });
+    }).catch(function () {}).then(function () {
+      // The automatic lookup on page load never replaces an address the visitor already typed.
+      if (auto && (picked.from || document.getElementById("from").value.trim())) return;
+      choose("from", place);
+    });
+  }, auto ? function () {} : fail, { timeout: 8000 });
 });
 
 document.querySelectorAll("[data-feature=parcels]").forEach(function (el) { el.hidden = !CONFIG.parcels; });
@@ -1044,18 +1074,20 @@ form.parking.addEventListener("change", function () {
 form.returnDate.addEventListener("change", showPrice);
 
 // With live traffic the price depends on when the ride starts.
-form.date.addEventListener("change", function () { if (CONFIG.services.trafficKey) updateRoute(); });
+form.date.addEventListener("change", function () {
+  if (form.returnDate.value && form.date.value && form.returnDate.value < form.date.value) form.returnDate.value = form.date.value;
+  form.returnDate.min = form.date.value || form.date.min;
+  if (CONFIG.services.trafficKey) updateRoute(); else showPrice();
+});
 // The rush hour surcharge also follows the clock for a ride "as soon as possible".
 setInterval(function () { if (trip && form.mode.value !== "later") showPrice(); }, 60000);
-form.time.addEventListener("change", function () { if (CONFIG.services.trafficKey) updateRoute(); });
+form.time.addEventListener("change", function () { if (CONFIG.services.trafficKey) updateRoute(); else showPrice(); });
 
 (function presetTime() {
-  var d = new Date(Date.now() + 60 * 60 * 1000);
-  var pad = function (n) { return String(n).padStart(2, "0"); };
-  var day = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
-  form.date.min = day;
-  form.date.value = day;
-  form.time.value = pad(d.getHours()) + ":" + pad(d.getMinutes());
+  var inAnHour = berlinClock(Date.now() + 60 * 60 * 1000);
+  form.date.min = berlinClock(Date.now()).date;
+  form.date.value = inAnHour.date;
+  form.time.value = inAnHour.time;
 })();
 
 // "lh123", "LH 123" and "lh  0123" all become "LH 123"; anything else is passed on as typed.
@@ -1105,24 +1137,22 @@ function sendRequest() {
     if (form.pay.value === "online" && CONFIG.paypalMe) lines.push(t.payLink + ": https://paypal.me/" + CONFIG.paypalMe + "/" + (fare + (park ? park.sum : 0)).toFixed(2) + "EUR");
     if (park) lines.push(t.total + ": " + money(fare + park.sum));
     if (isPeak()) lines.push(t.peakMsg);
-    if (trip.km > CONFIG.pricing.longKm) lines.push(t.longMsg);
+    if (trip.km >= CONFIG.pricing.longKm) lines.push(t.longMsg);
   }
   var message = lines.join("\n");
   var wa = waLink(message);
-  if (!CONFIG.bookingsEndpoint) { location.href = wa; return; }
+  if (!CONFIG.bookingsEndpoint) { setBusy(false); location.href = wa; return; }
 
-  var button = document.getElementById("send");
-  button.disabled = true;
   setStatus(t.sending);
   sendToApp(later, fl, park).then(function (answer) {
-    button.disabled = false;
+    setBusy(false);
     setStatus("");
-    window.tLiveStart(answer.token, {
+    if (window.tLiveStart) window.tLiveStart(answer.token, {
       name: form.name.value.trim(), phone: form.phone.value.trim(), wa: wa,
       when: later ? form.date.value + "T" + form.time.value : "asap"
     });
   }, function () {
-    button.disabled = false;
+    setBusy(false);
     setStatus(t.sendFail);
     setTimeout(function () { location.href = wa; }, 1500);
   });
@@ -1175,8 +1205,18 @@ function sendToApp(later, fl, park) {
   });
 }
 
+// One request at a time: every button that sends the form is locked until the answer is in.
+function setBusy(on) {
+  form.busy = on;
+  document.querySelectorAll('#send, [form="book"], .cls-choose').forEach(function (b) { b.disabled = on; });
+}
+
 form.addEventListener("submit", function (event) {
   event.preventDefault();
+  if (form.busy) return;
+  if (inPast()) { setStatus(TEXT[lang].pastTime); form.time.focus(); return; }
+  setBusy(true);
+  setStatus(TEXT[lang].sending);
   // A typed address may still be on its way to a route: wait briefly so the price is in the message.
   var ready = Promise.all(["from", "to"].concat(stopKeys).map(function (k) { return resolveTyped(k, true); })).then(function () { return routeDone; });
   var limit = new Promise(function (done) { setTimeout(done, 4000); });

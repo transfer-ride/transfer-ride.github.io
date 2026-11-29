@@ -455,6 +455,7 @@ h1 i { transform: scale(0); animation: pop .5s cubic-bezier(.34, 1.56, .64, 1) .
     document.querySelectorAll("[data-tp]").forEach(function (n) { n.placeholder = t(n.getAttribute("data-tp")); n.setAttribute("aria-label", n.placeholder); });
     document.querySelectorAll("[data-ta]").forEach(function (n) { n.setAttribute("aria-label", t(n.getAttribute("data-ta"))); });
     document.querySelectorAll("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
+    if (nearFree) nearSub();
     if (last) show(last);
     var jl = document.getElementById("job-link"); if (jl) jl.href = "https://wa.me/4915777104912?text=" + encodeURIComponent(lang === "en" ? "Hello Transfer, I would like to work with Transfer in the future." : "Hallo Transfer, ich möchte in Zukunft bei Transfer mitarbeiten.");
   }
@@ -498,17 +499,27 @@ h1 i { transform: scale(0); animation: pop .5s cubic-bezier(.34, 1.56, .64, 1) .
     });
   }
 
+  var nearFree = 0;
   // A quick count on the button before the map is opened.
   fetchCars().then(function (d) {
     if (d.free) document.querySelector(".live-dot").classList.add("on");
-    if (d.free) document.getElementById("map-sub").textContent = fill(t("near"), { n: d.free + " " + (d.free === 1 ? t("free1") : t("freeN")) });
+    nearFree = d.free || 0; nearSub();
   }, function () {});
+  // Kept apart so a language switch shows the count again instead of the plain text.
+  function nearSub() {
+    if (nearFree) document.getElementById("map-sub").textContent = fill(t("near"), { n: nearFree + " " + (nearFree === 1 ? t("free1") : t("freeN")) });
+  }
 
+  // The map library loads once; taps while it is still loading wait for the same download.
+  var mapWaiting = null;
   function loadMap(done) {
     if (window.maplibregl) return done();
+    if (mapWaiting) { mapWaiting.push(done); return; }
+    mapWaiting = [done];
     var s = document.createElement("script");
     s.src = "../assets/vendor/maplibre-gl.js";
-    s.onload = done;
+    s.onload = function () { var list = mapWaiting; mapWaiting = null; list.forEach(function (f) { f(); }); };
+    s.onerror = function () { mapWaiting = null; };
     document.head.appendChild(s);
   }
 
@@ -650,7 +661,8 @@ h1 i { transform: scale(0); animation: pop .5s cubic-bezier(.34, 1.56, .64, 1) .
   }
   function closeChat() {
     chat.hidden = true; document.body.style.overflow = ""; clearTimeout(pollTimer);
-    if (rec) try { rec.stop(); } catch (e) {}
+    // Closing the chat drops what the mic heard so far; nothing half-said is sent.
+    if (rec) try { rec.onend = function () { rec = null; micBtn.setAttribute("aria-pressed", "false"); }; rec.stop(); } catch (e) {}
     if (window.speechSynthesis) speechSynthesis.cancel();
     if (location.hash === "#tobias") history.replaceState(null, "", location.pathname);
   }

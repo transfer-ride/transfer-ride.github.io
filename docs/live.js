@@ -201,7 +201,7 @@
       el("chat-list").setAttribute("data-empty", lv().empty);
     }, function () {});
   }
-  document.addEventListener("visibilitychange", function () { if (!document.hidden) document.title = document.title.replace(/^✉ /, ""); });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { document.title = document.title.replace(/^✉ /, ""); if (current) poll(); } });
   el("chat-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var body = el("chat-in").value.trim();
@@ -217,6 +217,8 @@
     save();
     if (liveMap) { liveMap.remove(); liveMap = null; driverMarker = null; }
     chatAfter = 0;
+    chatSeen = false;
+    el("live-price").classList.remove("changed");
     stopSharing();
     el("chat-list").textContent = "";
     box.hidden = true;
@@ -227,6 +229,8 @@
   function poll() {
     clearTimeout(timer);
     if (!current) return;
+    // A tab in the background checks only every 30 s; it catches up as soon as it is shown again.
+    if (document.hidden) { timer = setTimeout(poll, 30000); return; }
     rpc("booking_status", { p_token: current.token }).then(function (s) {
       last = s;
       render(s);
@@ -245,7 +249,7 @@
       case "new":
         if (later) {
           title = t("wLater");
-          sub = current && current.phone ? fill(t("wLaterSub"), { phone: current.phone }) : t("wLaterSub").split(/(?<=\.) /)[0];
+          sub = current && current.phone ? fill(t("wLaterSub"), { phone: current.phone }) : t("wLaterSub").split(". ")[0].replace(/\.?$/, ".");
         } else {
           title = t("wSearch");
           var started = s.created_at ? new Date(s.created_at).getTime() : current.at;

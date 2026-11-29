@@ -52,11 +52,14 @@
     link.onclick = function () { panel.hidden = !panel.hidden; if (!panel.hidden) ph.focus(); };
     go.onclick = function () {
       msg.textContent = "";
+      if (go.disabled) return;
+      go.disabled = true;
       rpc("customer_login", { p_phone: ph.value, p_pin: pin.value }).then(function (r) {
-        if (r.error) { msg.textContent = r.error === "locked" ? t("locked") : t("wrong"); return; }
+        go.disabled = false;
+        if (!r || r.error) { msg.textContent = r && r.error === "locked" ? t("locked") : t("wrong"); return; }
         token(r.token);
         load();
-      }, function () { msg.textContent = t("wrong"); });
+      }).catch(function () { go.disabled = false; msg.textContent = t("wrong"); });
     };
     box.append(link, panel);
   }
@@ -72,7 +75,10 @@
     var del = el("button", "link-btn", t("delete")); del.type = "button";
     del.onclick = function () {
       if (!confirm(t("deleteAsk"))) return;
-      rpc("customer_delete", { p_token: token() }).then(function () { token(""); form.name.value = ""; form.phone.value = ""; renderSignedOut(); });
+      rpc("customer_delete", { p_token: token() }).then(function (r) {
+        if (r && r.error) { alert(t("wrong")); return; }
+        token(""); form.name.value = ""; form.phone.value = ""; renderSignedOut();
+      }).catch(function () { alert(t("wrong")); });
     };
     row.append(out, del);
     box.append(row);
@@ -96,8 +102,8 @@
   function load() {
     if (!token()) { renderSignedOut(); return; }
     rpc("customer_me", { p_token: token() }).then(function (me) {
-      if (me.error) { token(""); renderSignedOut(); } else renderSignedIn(me);
-    }, renderSignedOut);
+      if (!me || me.error) { token(""); renderSignedOut(); } else renderSignedIn(me);
+    }).catch(renderSignedOut);
   }
 
   // Offer to save the details while waiting for the driver
@@ -117,13 +123,14 @@
       var ride = JSON.parse(store("t-ride") || "null");
       if (!ride) return;
       rpc("customer_register", { p_booking_token: ride.token, p_pin: pin.value }).then(function (r) {
+        if (!r) { msg.textContent = t("wrong"); return; }
         if (r.error === "exists") { offer.textContent = ""; offer.append(el("p", "small", t("exists"))); return; }
         if (r.error) { msg.textContent = t("badPin"); return; }
         token(r.token);
         offer.textContent = "";
         offer.append(el("p", "small acct-ok", t("saved")));
         load();
-      });
+      }).catch(function () { msg.textContent = t("wrong"); });
     };
   }
   // Show the offer whenever the waiting screen is open and nobody is signed in.

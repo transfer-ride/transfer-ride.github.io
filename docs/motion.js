@@ -81,7 +81,6 @@
 
   // Footer: the dot drives in as the wordmark arrives.
   gsap.fromTo(".foot-mark .mark-dot", { x: "-110vw" }, { x: 0, ease: "power3.out", scrollTrigger: { trigger: ".foot", start: "top 95%", end: "top 35%", scrub: 1 } });
-  gsap.from(".foot-mark .mark-sub span", { opacity: 0, y: 20, stagger: 0.04, duration: 0.8, ease: E, scrollTrigger: { trigger: ".foot", start: "top 70%" } });
 
   // Anchor links go through Lenis so the motion stays smooth.
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
