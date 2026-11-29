@@ -11,7 +11,11 @@ const small = matchMedia("(max-width: 859px)").matches;
 function supported() {
   try {
     const c = document.createElement("canvas");
-    return !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl")));
+    const gl = window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"));
+    // Give the test context back at once; browsers allow only a few at a time.
+    const lose = gl && gl.getExtension("WEBGL_lose_context");
+    if (lose) lose.loseContext();
+    return !!gl;
   } catch (e) { return false; }
 }
 
@@ -202,14 +206,15 @@ function start() {
   document.addEventListener("visibilitychange", () => { if (!document.hidden && visible && !still) loop(performance.now()); });
 
   let last = 0, running = false, time = 0;
+  const spot = new THREE.Vector3();
   function frame(dt) {
     time += dt;
     const move = SPEED * dt;
     for (let i = 0; i < dashCount; i++) {
       dashZ[i] = wrap(dashZ[i] + move);
-      m.compose(new THREE.Vector3(-2.2, 0.03, dashZ[i]), q, one);
+      m.compose(spot.set(-2.2, 0.03, dashZ[i]), q, one);
       dashes.setMatrixAt(i, m);
-      m.compose(new THREE.Vector3(2.2, 0.03, dashZ[i]), q, one);
+      m.compose(spot.set(2.2, 0.03, dashZ[i]), q, one);
       dashes.setMatrixAt(i + dashCount, m);
     }
     dashes.instanceMatrix.needsUpdate = true;
