@@ -2538,7 +2538,7 @@
     return { rpc: function (fn, a) {
       return new Promise(function (ok) { setTimeout(function () {
         if (/^team_car/.test(fn)) {
-          var own = /[?&]owner\b/.test(location.search), C = window.__dcars || (window.__dcars = { n: 3, slots: [{ id: 1, vehicle: "E 300 de", from: new Date(Date.now() + 864e5).setHours(8, 0, 0, 0), to: new Date(Date.now() + 864e5).setHours(18, 0, 0, 0), note: "Werkstatt erst ab Montag" }], wishes: [{ id: 2, slot: 1, from: new Date(Date.now() + 864e5).setHours(9, 0, 0, 0), to: new Date(Date.now() + 864e5).setHours(13, 0, 0, 0), status: "wish", name: "Ana", self: false }] });
+          var own = /[?&]owner\b/.test(location.search), C = window.__dcars || (window.__dcars = { n: 3, slots: [{ id: 1, vehicle: "Beispielwagen", from: new Date(Date.now() + 864e5).setHours(8, 0, 0, 0), to: new Date(Date.now() + 864e5).setHours(18, 0, 0, 0), note: "Werkstatt erst ab Montag" }], wishes: [{ id: 2, slot: 1, from: new Date(Date.now() + 864e5).setHours(9, 0, 0, 0), to: new Date(Date.now() + 864e5).setHours(13, 0, 0, 0), status: "wish", name: "Ana", self: false }] });
           var S = function (id) { return C.slots.filter(function (x) { return x.id === id; })[0]; };
           if (fn === "team_car_slot_put") C.slots.push({ id: ++C.n, vehicle: a.p_vehicle, from: a.p_from, to: a.p_to, note: a.p_note });
           if (fn === "team_car_slot_cancel") C.slots = C.slots.filter(function (x) { return x.id !== a.p_slot; });
