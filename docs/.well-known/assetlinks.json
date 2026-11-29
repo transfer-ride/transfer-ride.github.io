@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "de.korbmobility.team",
+      "sha256_cert_fingerprints": ["2C:6C:E4:3A:39:13:CB:C4:73:20:BC:B6:0A:A1:0B:7C:D9:C9:09:FF:B7:58:09:13:CD:AC:E2:E2:52:88:E6:5B"]
+    }
+  }
+]
