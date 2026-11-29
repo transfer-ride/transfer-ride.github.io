@@ -11,15 +11,28 @@
 <meta name="apple-mobile-web-app-title" content="Korb Team">
 <title>Korb Mobility Team</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="../../assets/icon-192.png">
-<link rel="icon" href="../../assets/favicon.svg">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
 <link rel="preload" href="fonts/72-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="app-RELRYGR4.css">
-<style>html,body{margin:0;background:#f5f6f7}@media(prefers-color-scheme:dark){html,body{background:#12171c}}</style>
+<link rel="stylesheet" href="app-WBKBIMGS.css">
+<style>html,body{margin:0;background:#f5f6f7}@media(prefers-color-scheme:dark){html,body{background:#12171c}}
+#intro{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#0b0f0d;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+#intro.out{opacity:0;transform:scale(1.04);pointer-events:none}
+#intro .w{position:relative;display:flex;align-items:flex-end;font:900 64px/1 "72-Black","72",system-ui,sans-serif;color:#fff;letter-spacing:-1px}
+#intro .w span{display:inline-block;opacity:0;transform:translateY(18px);animation:up .5s cubic-bezier(.2,.8,.2,1) forwards}
+#intro .w span:nth-child(2){animation-delay:.07s}#intro .w span:nth-child(3){animation-delay:.14s}#intro .w span:nth-child(4){animation-delay:.21s}
+#intro .d{position:absolute;right:-24px;bottom:6px;width:16px;height:16px;border-radius:50%;background:#3ddc84;transform:translateX(-62vw);animation:roll .85s .35s cubic-bezier(.3,.7,.3,1) forwards,drop .45s 1.2s cubic-bezier(.3,1.6,.5,1) forwards}
+#intro .s{position:absolute;top:calc(50% + 52px);left:0;right:0;text-align:center;color:#7d8b85;font:600 13px/1 "72",system-ui,sans-serif;letter-spacing:.35em;opacity:0;animation:fade .5s .9s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes roll{0%{transform:translateX(-62vw) translateY(0) rotate(0)}60%{transform:translateX(-30px) translateY(-34px)}100%{transform:translateX(0) translateY(-34px)}}
+@keyframes drop{0%{transform:translateY(-34px)}70%{transform:translateY(2px) scale(1.15,.85)}100%{transform:translateY(0) scale(1)}}
+@keyframes fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#intro .w span,#intro .d,#intro .s{animation:none;opacity:1;transform:none}}</style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div class="w"><span>K</span><span>o</span><span>r</span><span>b</span><i class="d"></i></div><div class="s">MOBILITY</div></div>
 <div id="app"></div>
-<script type="module" src="app-UZGBPZBX.js"></script>
+<script type="module" src="app-DKT56I4T.js"></script>
 </body>
 </html>
