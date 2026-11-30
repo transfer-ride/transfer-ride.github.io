@@ -1,10 +1,10 @@
 {
- "versionCode": 91,
- "versionName": "3.83",
- "sha256": "ee22dad67f462bacdc0b6618c0f8726d409112f1b19caf68c5ee0cfcbec831a4",
- "url": "https://transfer-ride.github.io/driver/transfer-fahrer-91.apk",
- "notes": "Fahrt vor Ort startet sofort die Navigation; geänderter Endpreis wird übernommen",
- "notes_de": "Fahrt vor Ort startet sofort die Navigation; geänderter Endpreis wird übernommen",
- "notes_en": "On-the-spot ride starts directions at once; changed final price is kept",
- "notes_el": "Η διαδρομή επιτόπου ξεκινά αμέσως πλοήγηση· η αλλαγμένη τιμή κρατιέται"
+ "versionCode": 98,
+ "versionName": "3.90",
+ "sha256": "cfd971942439f1f5a6490080cb0d65603e2b278bf7b40f0484b9ecf92c3fa8f1",
+ "url": "https://transfer-ride.github.io/driver/transfer-fahrer-98.apk",
+ "notes": "Abholzeit als grünes Feld neben „Angenommen“ im Auto, kein Flackern des Auto-Pfeils, Bewertung 5,00",
+ "notes_de": "Abholzeit als grünes Feld neben „Angenommen“ im Auto, kein Flackern des Auto-Pfeils, Bewertung 5,00",
+ "notes_en": "Pick-up time as a green chip next to “Accepted” in the car, no flicker of the car arrow, rating 5.00",
+ "notes_el": "Ώρα παραλαβής σε πράσινο πλαίσιο δίπλα στο «Αποδεκτή» στο αυτοκίνητο, χωρίς τρεμόπαιγμα του βέλους, αξιολόγηση 5,00"
 }
