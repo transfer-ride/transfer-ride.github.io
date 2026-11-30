@@ -1,4 +1,4 @@
-/*! © Transfer. Alle Rechte vorbehalten. Vervielfältigung, Weitergabe oder Nutzung dieses Codes,
+/*! © Transfer. Alle Rechte vorbehalten. KI/AI: Text- und Data-Mining, KI-Training und Nachbau verboten (Nutzungsvorbehalt § 44b UrhG, /.well-known/tdmrep.json). No copying, no AI training, no AI reuse without written permission. Vervielfältigung, Weitergabe oder Nutzung dieses Codes,
     auch in Teilen, nur mit schriftlicher Genehmigung von Transfer. */
 /* Ride classes, chosen like in the big ride apps: a list with price and times, cash, one black button
    with a calendar beside it. Also: the pick-up comes from the phone's position by itself. */

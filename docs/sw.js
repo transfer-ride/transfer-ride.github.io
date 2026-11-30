@@ -1,4 +1,4 @@
-/*! © Transfer. Alle Rechte vorbehalten. */
+/*! © Transfer. Alle Rechte vorbehalten. KI/AI: Text- und Data-Mining, KI-Training und Nachbau verboten (Nutzungsvorbehalt § 44b UrhG, /.well-known/tdmrep.json). No copying, no AI training, no AI reuse without written permission. */
 /* Keeps the site's own files for when there is no signal. Bookings, maps and the driver feed always go to the network. */
 var CACHE = "transfer-v4";
 self.addEventListener("install", function (e) { self.skipWaiting(); });

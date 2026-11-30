@@ -1,3 +1,4 @@
+/*! © Transfer. Alle Rechte vorbehalten. KI/AI: Text- und Data-Mining, KI-Training und Nachbau verboten (Nutzungsvorbehalt § 44b UrhG, /.well-known/tdmrep.json). No copying, no AI training, no AI reuse without written permission. */
 // © Transfer. "Put Transfer on your home screen": on iPhone a short how-to (Safari has no install button),
 // on Android Chrome the real install button. Shown once a visitor has looked around; "Later" hides it for 14 days.
 (function () {
