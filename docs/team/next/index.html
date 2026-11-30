@@ -15,7 +15,7 @@
 <link rel="preload" href="fonts/72-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/72-Black.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="app-YJNOQX76.css">
+<link rel="stylesheet" href="app-QSWWCJJO.css">
 <script>try{var m=localStorage.getItem("team_theme"),k=m?m==="dark":matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",k)}catch(e){}</script><style>html,body{margin:0;background:var(--sapBackgroundColor,#f5f6f7)}html:not(.dark),html:not(.dark) body{background:var(--sapBackgroundColor,#f5f6f7)}html.dark,html.dark body{background:var(--sapBackgroundColor,#12171c)}
 #intro{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#0b0f0d;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
 #intro.out{opacity:0;transform:scale(1.04);pointer-events:none}
@@ -39,13 +39,13 @@
    during the intro froze the dot (owner 30.11.2026). Reduced motion or a hidden intro start it at once. */
 window.__boot = Date.now();
 /* Download only (no parsing: Safari compiles a modulepreload on the main thread, which froze the dot); the import below then reads it from the cache. */
-try { fetch("app-LWNWDSJM.js", { priority: "low", credentials: "same-origin" }).catch(function () {}); } catch (e) {}
+try { fetch("app-FP6BNO4Y.js", { priority: "low", credentials: "same-origin" }).catch(function () {}); } catch (e) {}
 /* The motion starts only once the phone really draws frames (two animation frames after the page shows): opening
    from the iPhone home screen, iOS shows the page late and the first second of motion was lost (owner 30.11.2026).
    The app itself starts 1.6 s after the motion began (after the dot has landed); reduced motion starts it at once. */
 (function () {
   var started = false;
-  var run = function () { import("./app-LWNWDSJM.js").catch(function () { var s = document.createElement("script"); s.type = "module"; s.src = "app-LWNWDSJM.js"; document.body.appendChild(s); }); };
+  var run = function () { import("./app-FP6BNO4Y.js").catch(function () { var s = document.createElement("script"); s.type = "module"; s.src = "app-FP6BNO4Y.js"; document.body.appendChild(s); }); };
   var calm = false; try { calm = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
   var begin = function () { if (started) return; started = true; var i = document.getElementById("intro"); if (i) i.classList.add("go"); window.__boot = Date.now(); if (calm) run(); else setTimeout(run, 1600); };
   var kick = function () { requestAnimationFrame(function () { requestAnimationFrame(begin); }); };
