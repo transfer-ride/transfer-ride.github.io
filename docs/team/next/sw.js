@@ -1,6 +1,6 @@
-/* © Korb Mobility. Korb Mobility Team service worker (3.0.0-202611300946): push messages + last good copy of the app's own files when offline.
+/* © Korb Mobility. Korb Mobility Team service worker (3.0.0-202611300955): push messages + last good copy of the app's own files when offline.
    Network first; only files of this app (no API calls, no personal data). */
-var C = "korb-3.0.0-202611300946";
+var C = "korb-3.0.0-202611300955";
 self.addEventListener("install", function () { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf("korb-") === 0 && k !== C; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));
