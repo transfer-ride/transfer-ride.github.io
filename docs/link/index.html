@@ -48,8 +48,9 @@ a { color: inherit; }
 .lang button[aria-pressed="true"] { background: #262626; color: var(--fg); }
 .round { appearance: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--fg); cursor: pointer; text-decoration: none; }
 .round svg { width: 20px; height: 20px; fill: currentColor; }
-.head { margin: 0; text-align: center; display: flex; flex-direction: column; align-items: center; }
-.avatar { width: clamp(52px, 10.5dvh, 124px); height: clamp(52px, 10.5dvh, 124px); border-radius: 50%; display: block; border: 2px solid var(--mint); padding: 4px; background: #000; }
+.head { margin: 12px 0 0; text-align: center; display: flex; flex-direction: column; align-items: center; }
+/* The logo is drawn, not a picture: a true-black disc, a mint rim and the mint dot exactly in the middle. */
+.avatar { box-sizing: border-box; width: clamp(52px, 10.5dvh, 124px); height: clamp(52px, 10.5dvh, 124px); border-radius: 50%; display: block; border: 2px solid var(--mint); background: radial-gradient(circle closest-side, var(--mint) 0 40%, #000 calc(40% + 1px)); }
 h1 { margin: clamp(6px, 1.4dvh, 16px) 0 0; font-size: clamp(28px, 5.8dvh, 56px); line-height: .9; font-weight: 800; font-stretch: 125%; letter-spacing: -.01em; text-transform: uppercase; display: flex; align-items: baseline; }
 h1 i { flex: none; width: .2em; height: .2em; margin-left: .07em; border-radius: 50%; background: var(--mint); }
 .tag { margin: clamp(3px, .8svh, 10px) 0 0; color: var(--muted); font-size: clamp(14px, 2.3dvh, 18px); }
@@ -318,7 +319,7 @@ h1 i { transform: scale(0); animation: pop .5s cubic-bezier(.34, 1.56, .64, 1) .
   </div>
 
   <header class="head">
-    <span class="ring"><img class="avatar" src="../assets/icon-192.png" alt="" width="104" height="104"></span>
+    <span class="ring"><span class="avatar" aria-hidden="true"></span></span>
     <h1 aria-label="Transfer"><span class="w" aria-hidden="true"><b style="--i:0">T</b><b style="--i:1">r</b><b style="--i:2">a</b><b style="--i:3">n</b><b style="--i:4">s</b><b style="--i:5">f</b><b style="--i:6">e</b><b style="--i:7">r</b></span><i aria-hidden="true"></i></h1>
     <p class="tag" data-t="tag">Mietwagen mit Fahrer in Stuttgart.</p>
   </header>
