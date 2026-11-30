@@ -203,6 +203,8 @@ h1 i { transform: scale(0); animation: pop .5s cubic-bezier(.34, 1.56, .64, 1) .
 .point .br svg { margin-right: 6px; }
 .point .tr { right: 4px; top: max(4px, env(safe-area-inset-top)); align-items: flex-end; text-align: right; }
 .point .tr svg { margin-right: 10px; }
+.point .tl { left: 4px; top: max(4px, env(safe-area-inset-top)); align-items: flex-start; text-align: left; }
+.point .tl svg { margin-left: 10px; }
 .point .pa2 { position: absolute; right: 4px; bottom: max(4px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-end; gap: 6px; max-width: 110px; text-align: right; opacity: .85; }
 .point .pa2 .pt2 { background: #2a2a2a; color: #fff; font-size: 13px; font-weight: 600; line-height: 1.2; padding: 6px 9px; border-radius: 10px; }
 .point .pa2 svg { width: 38px; height: 38px; margin-right: 8px; animation-delay: .5s; }
@@ -746,7 +748,7 @@ h1 i { transform: scale(0); animation: pop .5s cubic-bezier(.34, 1.56, .64, 1) .
   Object.assign(T.de, {
     igT: "Transfer aufs iPhone", igP: "Im App Store gibt es Transfer noch nicht. So kommt es auf Ihren Home-Bildschirm und öffnet sich wie eine App.",
     ig1s: "Unten in Safari auf Teilen tippen. Nicht zu sehen? Erst auf ⋯ tippen.", ig1n: "Unten in der Mitte auf Teilen tippen. Dort nicht zu sehen? Dann unten rechts auf ⋯ und auf Teilen.", ig1p: "Oben rechts auf Teilen tippen.",
-    ptS: "Hier auf Teilen tippen", ptAdd: "Dann „Zum Home-Bildschirm“ wählen", ptN: "Hier auf Teilen tippen", ptN2: "Nicht da? Dann hier ⋯", ptC: "Hier auf Teilen tippen", ptP: "Hier auf Teilen tippen", ptC2: "Adresszeile unten? Dann hier", ig1c: "In Chrome neben der Adresse auf Teilen tippen (oben rechts, oder unten, wenn die Adresszeile unten ist).",
+    ptS: "Hier auf Teilen tippen", ptAdd: "Dann „Zum Home-Bildschirm“ wählen", ptN: "Hier auf Teilen tippen", ptN2: "Nicht da? Dann hier ⋯", ptC: "Hier auf Teilen tippen", ptP: "Hier auf Teilen tippen", ptC2: "Adresszeile unten? Dann hier", ig1c: "In Chrome oben links auf Teilen tippen.",
     ig2: "Nach unten wischen und dies wählen:", igAdd: "Zum Home-Bildschirm", ig3: "Oben rechts auf „Hinzufügen“ tippen.", igAddBtn: "Hinzufügen",
     ig4: "Fertig. Transfer liegt jetzt auf Ihrem Home-Bildschirm.", igOk: "Verstanden",
     igIn: "Das geht nur in Safari. Bitte kopieren Sie den Link und öffnen Sie ihn dort.", igCopy: "Link kopieren", igCopied: "Kopiert, jetzt in Safari einfügen"
@@ -754,7 +756,7 @@ h1 i { transform: scale(0); animation: pop .5s cubic-bezier(.34, 1.56, .64, 1) .
   Object.assign(T.en, {
     igT: "Transfer on your iPhone", igP: "Transfer is not in the App Store yet. This puts it on your home screen, and it opens like an app.",
     ig1s: "Tap Share at the bottom of Safari. Can’t see it? Tap ⋯ first.", ig1n: "Tap Share at the bottom middle. Not there? Tap ⋯ at the bottom right, then Share.", ig1p: "Tap Share at the top right.",
-    ptS: "Tap Share here", ptAdd: "Then choose “Add to Home Screen”", ptN: "Tap Share here", ptN2: "Not there? Then ⋯ here", ptC: "Tap Share here", ptP: "Tap Share here", ptC2: "Address bar at the bottom? Then here", ig1c: "In Chrome tap Share next to the address (top right, or at the bottom if your address bar is there).",
+    ptS: "Tap Share here", ptAdd: "Then choose “Add to Home Screen”", ptN: "Tap Share here", ptN2: "Not there? Then ⋯ here", ptC: "Tap Share here", ptP: "Tap Share here", ptC2: "Address bar at the bottom? Then here", ig1c: "In Chrome tap Share at the top left.",
     ig2: "Scroll down and choose this:", igAdd: "Add to Home Screen", ig3: "Tap “Add” at the top right.", igAddBtn: "Add",
     ig4: "Done. Transfer is now on your home screen.", igOk: "Got it",
     igIn: "This only works in Safari. Please copy the link and open it there.", igCopy: "Copy link", igCopied: "Copied, now paste it in Safari"
@@ -774,19 +776,19 @@ h1 i { transform: scale(0); animation: pop .5s cubic-bezier(.34, 1.56, .64, 1) .
     var v = +((ua.match(/Version\/(\d+)/) || [])[1] || 0);
     return v >= 26 ? "new" : "safari";
   }
-  var SPOT = { safari: ["bc", "ptS", "ig1s"], "new": ["bc", "ptN", "ig1n"], chrome: ["tr", "ptC", "ig1c"], pad: ["tr", "ptP", "ig1p"] };
+  var SPOT = { safari: ["bc", "ptS", "ig1s"], "new": ["bc", "ptN", "ig1n"], chrome: ["tl", "ptC", "ig1c"], pad: ["tr", "ptP", "ig1p"] };
   function spot() { return SPOT[where()] || SPOT.safari; }
   function iosText() { document.getElementById("ig-1").textContent = t(spot()[2]); }
   var point = document.getElementById("point");
   function showPoint() {
     var sp = spot(), pa = document.getElementById("pa");
-    pa.className = "pa " + sp[0] + (sp[0] === "tr" ? " up" : "");
+    pa.className = "pa " + sp[0] + (sp[0] === "tr" || sp[0] === "tl" ? " up" : "");
     pointStep(sp, 1);
     clearInterval(showPoint.timer);
     showPoint.timer = setInterval(function () { if (point.hidden) { clearInterval(showPoint.timer); return; } pointStep(sp, pointStep.at === 1 ? 2 : 1); }, 2600);
     // A second, smaller arrow where the button sits in the other layout: new Safari hides Share under ⋯,
     // Chrome can have its address bar (with Share in it) at the bottom. A page cannot see which one is set.
-    var w = where(), second = w === "new" ? "ptN2" : w === "chrome" ? "ptC2" : null;
+    var w = where(), second = w === "new" ? "ptN2" : null;
     pa.classList.toggle("two", w === "new");
     document.getElementById("pa2").hidden = !second; if (second) document.getElementById("pt2").textContent = t(second);
     point.hidden = false;
