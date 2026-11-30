@@ -284,7 +284,8 @@
       var car = { de: "Viertüriges Auto", en: "Four-door car", el: "Τετράπορτο αυτοκίνητο" }[lang] || "";
       el("live-plate").textContent = car + (d.plate ? " · " + d.plate : "");
       var r = d.rating || {};
-      el("live-stars").textContent = r.count ? "★ " + Number(r.avg).toFixed(1).replace(".", lang === "en" ? "." : ",") : "";
+      // Every driver starts with 5 of 5 until the first customer rating (owner 30.11.2026).
+      el("live-stars").textContent = "★ " + (r.count ? Number(r.avg) : 5).toFixed(1).replace(".", lang === "en" ? "." : ",");
       // The driver's photo, asked once per ride.
       if (current && current.photoFor !== current.token) {
         current.photoFor = current.token;
