@@ -56,6 +56,13 @@ a { color: inherit; }
 .nav-right { display: flex; align-items: center; gap: 4px; margin-left: auto; }
 .lang button { appearance: none; background: none; border: 0; color: inherit; opacity: .6; font: 600 14px/1 "Archivo", sans-serif; min-width: 40px; min-height: 44px; cursor: pointer; }
 .lang button[aria-pressed="true"] { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+.nav-tool { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; margin-right: 6px; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--fg); font: 600 14px/1 "Archivo", sans-serif; cursor: pointer; }
+.nav-tool:hover { border-color: var(--mint); color: var(--mint); }
+.nav-tool[hidden] { display: none; }
+.nav-tool.icon { width: 40px; padding: 0; justify-content: center; }
+.nav-tool svg { width: 18px; height: 18px; fill: currentColor; }
+.nav-tool .fs-off, :fullscreen .nav-tool .fs-on { display: none; }
+:fullscreen .nav-tool .fs-off { display: inline; }
 .nav-call { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--mint); color: #000; }
 .nav-call svg { width: 20px; height: 20px; fill: currentColor; }
 
@@ -236,7 +243,7 @@ body[data-licensed="true"] .when-unlicensed { display: none; }
 /* Motion: hidden start states only when the motion script runs */
 .motion [data-reveal] { opacity: 0; }
 /* On phones the booking form is there at once; the entrance only plays on larger screens. */
-@media (min-width: 860px) { .motion .hero-in, .motion .hero-title, .motion .card { opacity: 0; } }
+.motion.intro .hero-in, .motion.intro .hero-title, .motion.intro .card { opacity: 0; }
 
 /* Preview only */
 .preview-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 8px var(--gutter); background: #1d4ed8; color: #fff; font-size: 13px; font-weight: 600; }
@@ -579,3 +586,12 @@ body:has(#sticky:not([hidden])) .ins { bottom: calc(84px + env(safe-area-inset-b
 @media (prefers-reduced-motion: reduce) { .ins { transition: none; } }
 /* Opened from the home screen: room for the iPhone status bar. */
 .as-app .nav { padding-top: env(safe-area-inset-top); background: #000; }
+
+/* Computer (1280 px and up): wider booking card, the map stands next to the form instead of under it. */
+@media (min-width: 1280px) {
+  .wrap { max-width: 1480px; }
+  .hero .hero-grid { grid-template-columns: minmax(0, 1fr) 780px; gap: 56px; }
+  .hero-title { font-size: clamp(60px, 4.8vw, 92px); }
+  .hero-grid > .card:has(#book:not([hidden])) { padding-right: 376px; }
+  .hero-grid > .card #map { position: absolute; top: 20px; right: 20px; bottom: 20px; width: 336px; height: auto; margin: 0; border-radius: 16px; }
+}

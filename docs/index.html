@@ -18,8 +18,8 @@
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/vendor/maplibre-gl.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="assets/vendor/maplibre-gl.css"></noscript>
-<link rel="stylesheet" href="styles.css?v=20261129a">
-<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion");setTimeout(function(){if(!window.gsap)document.documentElement.classList.remove("motion")},3500);</script>
+<link rel="stylesheet" href="styles.css?v=20261130a">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion");if(matchMedia("(min-width: 860px)").matches)document.documentElement.classList.add("intro")}setTimeout(function(){if(!window.gsap)document.documentElement.classList.remove("motion")},3500);</script>
 <link rel="canonical" href="https://transfer-ride.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Transfer">
@@ -72,6 +72,8 @@
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
         <button type="button" data-lang="el" aria-pressed="false">EL</button>
       </div>
+      <button type="button" class="nav-tool" id="nav-install" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3V3ZM4 18h16v2H4z"/></svg><span>Installieren</span></button>
+      <button type="button" class="nav-tool icon" id="nav-full" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fs-on" d="M4 4h6v2H6v4H4V4Zm10 0h6v6h-2V6h-4V4ZM4 14h2v4h4v2H4v-6Zm14 0h2v6h-6v-2h4v-4Z"/><path class="fs-off" d="M8 4h2v6H4V8h4V4Zm6 0h2v4h4v2h-6V4ZM4 14h6v6H8v-4H4v-2Zm10 0h6v2h-4v4h-2v-6Z"/></svg></button>
       <a class="nav-call" href="tel:+4915777104912"><svg aria-hidden="true"><use href="#i-call"/></svg><span class="sr" data-i18n="ctaCall">Anrufen</span></a>
     </div>
   </div>
@@ -416,8 +418,8 @@
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script src="motion.js?v=20261129a" defer></script>
+<script src="motion.js?v=20261130a" defer></script>
 <script src="scene.js?v=20261129a" defer></script>
-<script src="install.js?v=20261126" defer></script>
+<script src="install.js?v=20261130a" defer></script>
 </body>
 </html>

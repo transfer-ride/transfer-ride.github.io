@@ -2,6 +2,7 @@
   "name": "Transfer",
   "short_name": "Transfer",
   "description": "Mietwagen mit Fahrer: Fahrt anfragen, Preis vorab, Fahrer live sehen.",
+  "id": "./",
   "start_url": "./?source=app",
   "scope": "./",
   "display": "standalone",

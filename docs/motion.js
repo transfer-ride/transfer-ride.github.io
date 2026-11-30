@@ -28,7 +28,7 @@
 
   // Entrance: title rises, copy follows, the booking card slides in.
   var intro = gsap.timeline({ delay: 0.1 });
-  if (matchMedia("(min-width: 860px)").matches) intro
+  if (root.classList.contains("intro")) intro
     .fromTo(".hero-title", { opacity: 0, yPercent: 40, clipPath: "inset(0 0 100% 0)" }, { opacity: 1, yPercent: 0, clipPath: "inset(0 0 -20% 0)", duration: 1.3, ease: E })
     .fromTo(".hero-in", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1, ease: E, stagger: 0.08 }, "-=1")
     .fromTo(".card", { opacity: 0, y: 40, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 1.2, ease: E }, "-=0.95")

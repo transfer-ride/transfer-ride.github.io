@@ -2,6 +2,39 @@
 // © Transfer. "Put Transfer on your home screen": on iPhone a short how-to (Safari has no install button),
 // on Android Chrome the real install button. Shown once a visitor has looked around; "Later" hides it for 14 days.
 (function () {
+  // Computer: an "Install" button in the top bar (Chrome/Edge, opens Transfer in its own window) and a full-screen button.
+  var NT = { de: ["Installieren", "Als App installieren (eigenes Fenster)", "Vollbild", "Vollbild beenden"],
+    en: ["Install", "Install as an app (own window)", "Full screen", "Exit full screen"],
+    el: ["Εγκατάσταση", "Εγκατάσταση ως εφαρμογή (δικό της παράθυρο)", "Πλήρης οθόνη", "Έξοδος από πλήρη οθόνη"] };
+  var desk = matchMedia("(min-width: 860px) and (pointer: fine)");
+  var navInstall = document.getElementById("nav-install"), navFull = document.getElementById("nav-full"), navPrompt = null;
+  function nt() { return NT[(document.documentElement.lang || "de").slice(0, 2)] || NT.de; }
+  function navLabels() {
+    var x = nt(), fs = !!document.fullscreenElement;
+    if (navInstall) { navInstall.querySelector("span").textContent = x[0]; navInstall.title = x[1]; }
+    if (navFull) { navFull.title = fs ? x[3] : x[2]; navFull.setAttribute("aria-label", navFull.title); navFull.setAttribute("aria-pressed", fs ? "true" : "false"); }
+  }
+  function navShow() {
+    if (navInstall) navInstall.hidden = !(navPrompt && desk.matches);
+    if (navFull) navFull.hidden = !(document.fullscreenEnabled && desk.matches);
+    navLabels();
+  }
+  if (navFull) navFull.addEventListener("click", function () {
+    if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+    else document.documentElement.requestFullscreen({ navigationUI: "hide" }).catch(function () {});
+  });
+  if (navInstall) navInstall.addEventListener("click", function () {
+    if (!navPrompt) return;
+    navPrompt.prompt();
+    navPrompt.userChoice.then(function () { navPrompt = null; navShow(); }, function () {});
+  });
+  document.addEventListener("fullscreenchange", navLabels);
+  if (desk.addEventListener) desk.addEventListener("change", navShow);
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".lang button")) setTimeout(navLabels, 0); });
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); navPrompt = e; navShow(); });
+  window.addEventListener("appinstalled", function () { navPrompt = null; navShow(); });
+  navShow();
+
   var standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
   if (standalone) { document.documentElement.classList.add("as-app"); return; }
   var ua = navigator.userAgent;
@@ -43,5 +76,5 @@
     window.addEventListener("scroll", function s() { if (window.scrollY > 600) { window.removeEventListener("scroll", s); go(); } }, { passive: true });
   }
   if (ios) soon(function () { show(t.ios, false); });
-  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; soon(function () { show(t.and, true); }); });
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; if (!desk.matches) soon(function () { show(t.and, true); }); });
 })();
