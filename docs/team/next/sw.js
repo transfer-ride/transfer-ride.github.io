@@ -1,6 +1,6 @@
-/* © Korb Mobility. Korb Mobility Team service worker (3.0.0-202611300955): push messages + last good copy of the app's own files when offline.
+/* © Korb Mobility. Korb Mobility Team service worker (3.0.0-202611301043): push messages + last good copy of the app's own files when offline.
    Network first; only files of this app (no API calls, no personal data). */
-var C = "korb-3.0.0-202611300955";
+var C = "korb-3.0.0-202611301043";
 self.addEventListener("install", function () { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k.indexOf("korb-") === 0 && k !== C; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }));
@@ -21,7 +21,12 @@ self.addEventListener("fetch", function (e) {
 self.addEventListener("push", function (e) {
   var d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) { d = { title: "Korb Mobility", body: e.data ? e.data.text() : "" }; }
   var hash = (String(d.url || "").match(/#.*$/) || [""])[0], url = self.registration.scope + hash;
-  e.waitUntil(self.registration.showNotification(d.title || "Korb Mobility", { body: d.body || "", tag: d.tag || "team", renotify: true, data: { url: url }, icon: "icons/icon-192.png", vibrate: [80, 40, 80] }));
+  // Every new event rings and vibrates (owner 30.11.2026): never silent, its own tag per event (one with the same tag
+  // replaced the last one quietly), a clear vibration, the white "K." in the status bar. The sound is the phone's own
+  // notification sound – loud when the phone is loud, nothing on silent (the phone decides, by design).
+  var tag = (d.tag || "team") + "-" + Date.now();
+  e.waitUntil(self.registration.showNotification(d.title || "Korb Mobility", { body: d.body || "", tag: tag, renotify: true, silent: false,
+    timestamp: Date.now(), data: { url: url }, icon: "icons/icon-192.png", badge: "icons/badge-96.png", vibrate: [120, 60, 120, 60, 200] }));
 });
 self.addEventListener("notificationclick", function (e) {
   e.notification.close();
