@@ -1,0 +1,5 @@
+Transfer Team uses open-source software:
+- UI5 Web Components – Apache License 2.0 – SAP SE
+- SAP theming base content incl. the 72 font – Apache License 2.0 – SAP SE
+- lit-html – BSD-3-Clause – Google LLC
+SAP, SAP Fiori and SuccessFactors are trademarks of SAP SE; this app is not made, endorsed or affiliated with SAP.
