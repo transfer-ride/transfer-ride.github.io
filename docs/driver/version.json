@@ -1,10 +1,10 @@
 {
- "versionCode": 104,
- "versionName": "3.96",
- "sha256": "e599d0a6da283c0a88e9af5cc51578beef32d21075ffbb19ef5a29f8ec629a04",
- "url": "https://transfer-ride.github.io/driver/transfer-fahrer-104.apk",
- "notes": "Standort des Fahrgasts bleibt bis zum Fahrtende sichtbar (große Figur mit Zeitangabe), eigenes Auto als grüner Kreis, Navigation öffnet auf Tastendruck immer",
- "notes_de": "Standort des Fahrgasts bleibt bis zum Fahrtende sichtbar (große Figur mit Zeitangabe), eigenes Auto als grüner Kreis, Navigation öffnet auf Tastendruck immer",
- "notes_en": "Passenger location stays on the map until the ride ends (big figure with its age), own car as a green disc, navigation always opens when you press it",
- "notes_el": "Η θέση του επιβάτη μένει στον χάρτη ως το τέλος της διαδρομής (μεγάλη φιγούρα με τον χρόνο), το δικό σου αυτοκίνητο σε πράσινο κύκλο, η πλοήγηση ανοίγει πάντα όταν την πατάς"
+ "versionCode": 107,
+ "versionName": "3.99",
+ "sha256": "f3e0a564f06492fc35d18ef26130483575898d0062c1131da5e5de519f0f9cb3",
+ "url": "https://transfer-ride.github.io/driver/transfer-fahrer-107.apk",
+ "notes": "Neue Auto-Karte: Ring mit Minuten, Kilometern und Preis. Wartekarte nicht mehr leer. Künftige Fahrten kommen erst, wenn es Zeit ist loszufahren. Neues Zeichen oben links.",
+ "notes_de": "Neue Auto-Karte: Ring mit Minuten, Kilometern und Preis. Wartekarte nicht mehr leer. Künftige Fahrten kommen erst, wenn es Zeit ist loszufahren. Neues Zeichen oben links.",
+ "notes_en": "New car card: a ring with minutes, kilometres and price. The waiting card is no longer empty. Future rides show only when it is time to leave. New mark top left.",
+ "notes_el": "Νέα κάρτα αυτοκινήτου: δαχτυλίδι με λεπτά, χιλιόμετρα και τιμή. Η αναμονή δεν είναι πια άδεια. Μελλοντικές διαδρομές βγαίνουν μόνο όταν είναι ώρα. Νέο σύμβολο πάνω αριστερά."
 }
