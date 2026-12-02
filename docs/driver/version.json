@@ -1,10 +1,10 @@
 {
- "versionCode": 107,
- "versionName": "3.99",
- "sha256": "f3e0a564f06492fc35d18ef26130483575898d0062c1131da5e5de519f0f9cb3",
- "url": "https://transfer-ride.github.io/driver/transfer-fahrer-107.apk",
- "notes": "Neue Auto-Karte: Ring mit Minuten, Kilometern und Preis. Wartekarte nicht mehr leer. Künftige Fahrten kommen erst, wenn es Zeit ist loszufahren. Neues Zeichen oben links.",
- "notes_de": "Neue Auto-Karte: Ring mit Minuten, Kilometern und Preis. Wartekarte nicht mehr leer. Künftige Fahrten kommen erst, wenn es Zeit ist loszufahren. Neues Zeichen oben links.",
- "notes_en": "New car card: a ring with minutes, kilometres and price. The waiting card is no longer empty. Future rides show only when it is time to leave. New mark top left.",
- "notes_el": "Νέα κάρτα αυτοκινήτου: δαχτυλίδι με λεπτά, χιλιόμετρα και τιμή. Η αναμονή δεν είναι πια άδεια. Μελλοντικές διαδρομές βγαίνουν μόνο όταν είναι ώρα. Νέο σύμβολο πάνω αριστερά."
+ "versionCode": 118,
+ "versionName": "4.10",
+ "sha256": "30e39397917e4ddabbd2a173d737e3c8d87a372b0c5d02fc068d9db62c009a2c",
+ "url": "https://transfer-ride.github.io/driver/transfer-fahrer-118.apk",
+ "notes": "Die ganze Fahrt geht jetzt vom Autobildschirm: Anfrage, Navigation, Ankunft, Einsteigen, Ende mit Betrag. Tasten als Wörter, helle Ringe, Radar grün/rot, An/Aus im Auto. Das Handy sperrt sich im Auto nicht mehr von selbst.",
+ "notes_de": "Die ganze Fahrt geht jetzt vom Autobildschirm: Anfrage, Navigation, Ankunft, Einsteigen, Ende mit Betrag. Tasten als Wörter, helle Ringe, Radar grün/rot, An/Aus im Auto. Das Handy sperrt sich im Auto nicht mehr von selbst.",
+ "notes_en": "The whole ride now works from the car screen: request, directions, arrival, pick-up, end with the amount. Buttons as words, light rings, green/red radar, on/off in the car. The phone no longer locks by itself in the car.",
+ "notes_el": "Όλη η διαδρομή γίνεται πλέον από την οθόνη του αυτοκινήτου: κλήση, πλοήγηση, άφιξη, επιβίβαση, τέλος με ποσό. Κουμπιά με λέξεις, φωτεινά δαχτυλίδια, ραντάρ πράσινο/κόκκινο, On/Off στο αυτοκίνητο. Το κινητό δεν κλειδώνει πια μόνο του στο αυτοκίνητο."
 }
