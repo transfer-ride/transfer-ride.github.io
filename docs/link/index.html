@@ -429,7 +429,7 @@ h1 i { transform: scale(0); animation: pop .5s cubic-bezier(.34, 1.56, .64, 1) .
       web: "Zur Website", webSub: "Fahrt bestellen, Preis sofort sehen", save: "Kontakt speichern", saveSub: "Nummer, WhatsApp und Website im Telefon",
       map: "Freie Fahrzeuge live", mapSub: "Auf der Karte sehen, wer in der Nähe ist", imprint: "Impressum", find: "Stadt oder Adresse", me: "Mein Standort",
       loading: "Fahrzeuge werden gesucht …", free1: "Fahrzeug frei", freeN: "Fahrzeuge frei", none: "Gerade kein Fahrzeug frei", noneSub: "Schreiben Sie uns, wir planen Ihre Fahrt.",
-      around: "im Umkreis von {k} km um {p}", busy: "{n} gerade unterwegs", here: "Ihren Standort", err: "Gerade nicht erreichbar. Bitte gleich nochmal.", near: "{n} in Ihrer Nähe",
+      around: "im Umkreis von {k} km um {p}", rough: "Position ungefähr", busy: "{n} gerade unterwegs", here: "Ihren Standort", err: "Gerade nicht erreichbar. Bitte gleich nochmal.", near: "{n} in Ihrer Nähe",
       tob: "Mit Tobias chatten", tobSub: "Schreiben oder sprechen, direkt hier", tobRole: "Digitaler Assistent von Transfer", tobPh: "Nachricht an Tobias",
       tobMic: "Sprechen", tobSend: "Senden", close: "Schließen",
       tobHi: "Hallo, ich bin Tobias, der digitale Assistent von Transfer. Wohin möchten Sie fahren und wann? Sie können schreiben oder auf das Mikrofon tippen und sprechen.",
@@ -442,7 +442,7 @@ h1 i { transform: scale(0); animation: pop .5s cubic-bezier(.34, 1.56, .64, 1) .
       web: "Go to website", webSub: "Book a ride, see the price right away", save: "Save contact", saveSub: "Number, WhatsApp and website on your phone",
       map: "Free cars live", mapSub: "See on the map who is nearby", imprint: "Imprint", find: "City or address", me: "My location",
       loading: "Looking for cars …", free1: "car free", freeN: "cars free", none: "No car free right now", noneSub: "Message us and we will plan your ride.",
-      around: "within {k} km of {p}", busy: "{n} on a ride now", here: "your location", err: "Not reachable right now. Please try again shortly.", near: "{n} near you",
+      around: "within {k} km of {p}", rough: "position approximate", busy: "{n} on a ride now", here: "your location", err: "Not reachable right now. Please try again shortly.", near: "{n} near you",
       tob: "Chat with Tobias", tobSub: "Type or talk, right here", tobRole: "Digital assistant of Transfer", tobPh: "Message to Tobias",
       tobMic: "Talk", tobSend: "Send", close: "Close",
       tobHi: "Hello, I am Tobias, the digital assistant of Transfer. Where would you like to go, and when? You can type, or tap the microphone and talk.",
@@ -497,6 +497,7 @@ h1 i { transform: scale(0); animation: pop .5s cubic-bezier(.34, 1.56, .64, 1) .
     document.getElementById("n-text").textContent = free ? (free === 1 ? t("free1") : t("freeN")) : t("none");
     var sub = free ? fill(t("around"), { k: RADIUS, p: center.name }) : t("noneSub");
     if (busy) sub += " · " + fill(t("busy"), { n: busy });
+    if (free || busy) sub += " · " + t("rough");
     document.getElementById("n-sub").textContent = sub;
     if (!map) return;
     markers.forEach(function (m) { m.remove(); });
