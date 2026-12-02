@@ -1,10 +1,10 @@
 {
- "versionCode": 98,
- "versionName": "3.90",
- "sha256": "cfd971942439f1f5a6490080cb0d65603e2b278bf7b40f0484b9ecf92c3fa8f1",
- "url": "https://transfer-ride.github.io/driver/transfer-fahrer-98.apk",
- "notes": "Abholzeit als grünes Feld neben „Angenommen“ im Auto, kein Flackern des Auto-Pfeils, Bewertung 5,00",
- "notes_de": "Abholzeit als grünes Feld neben „Angenommen“ im Auto, kein Flackern des Auto-Pfeils, Bewertung 5,00",
- "notes_en": "Pick-up time as a green chip next to “Accepted” in the car, no flicker of the car arrow, rating 5.00",
- "notes_el": "Ώρα παραλαβής σε πράσινο πλαίσιο δίπλα στο «Αποδεκτή» στο αυτοκίνητο, χωρίς τρεμόπαιγμα του βέλους, αξιολόγηση 5,00"
+ "versionCode": 104,
+ "versionName": "3.96",
+ "sha256": "e599d0a6da283c0a88e9af5cc51578beef32d21075ffbb19ef5a29f8ec629a04",
+ "url": "https://transfer-ride.github.io/driver/transfer-fahrer-104.apk",
+ "notes": "Standort des Fahrgasts bleibt bis zum Fahrtende sichtbar (große Figur mit Zeitangabe), eigenes Auto als grüner Kreis, Navigation öffnet auf Tastendruck immer",
+ "notes_de": "Standort des Fahrgasts bleibt bis zum Fahrtende sichtbar (große Figur mit Zeitangabe), eigenes Auto als grüner Kreis, Navigation öffnet auf Tastendruck immer",
+ "notes_en": "Passenger location stays on the map until the ride ends (big figure with its age), own car as a green disc, navigation always opens when you press it",
+ "notes_el": "Η θέση του επιβάτη μένει στον χάρτη ως το τέλος της διαδρομής (μεγάλη φιγούρα με τον χρόνο), το δικό σου αυτοκίνητο σε πράσινο κύκλο, η πλοήγηση ανοίγει πάντα όταν την πατάς"
 }
