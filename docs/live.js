@@ -47,11 +47,11 @@
   // Words for the ride view that only this file uses.
   var LV = {
     de: { steps: ["Gesendet", "Angenommen", "Fahrer da", "Unterwegs"], chat: "Nachrichten mit {name}", empty: "Noch keine Nachrichten. Schreiben Sie Ihrem Fahrer hier.",
-      quick: ["Ich bin da", "Ich komme gleich", "Wo sind Sie?"], fail: "Keine Verbindung. Bitte noch einmal versuchen.", newMsg: "Neue Nachricht", price: "Preis" },
+      quick: ["Ich bin da", "Ich komme gleich", "Wo sind Sie?"], fail: "Keine Verbindung. Bitte noch einmal versuchen.", locNote: "Einmal tippen genügt: Ihr Fahrer sieht Ihren Standort bis zum Ende der Fahrt, dann endet das Teilen von selbst.", locOn: "Sie teilen Ihren Standort bis zum Ende der Fahrt. Bitte lassen Sie diese Seite offen.", locWait: "Ihr Standort wird gesucht …", locStop: "Nicht mehr teilen", locNo: "Standort ist nicht erlaubt. Bitte in den Browser-Einstellungen freigeben.", newMsg: "Neue Nachricht", price: "Preis" },
     en: { steps: ["Sent", "Accepted", "Driver here", "On the way"], chat: "Messages with {name}", empty: "No messages yet. Write to your driver here.",
-      quick: ["I'm here", "Coming now", "Where are you?"], fail: "No connection. Please try again.", newMsg: "New message", price: "Price" },
+      quick: ["I'm here", "Coming now", "Where are you?"], fail: "No connection. Please try again.", locNote: "One tap is enough: your driver sees your location until the ride ends, then sharing stops by itself.", locOn: "You are sharing your location until the ride ends. Please keep this page open.", locWait: "Finding your location …", locStop: "Stop sharing", locNo: "Location is not allowed. Please allow it in your browser settings.", newMsg: "New message", price: "Price" },
     el: { steps: ["Στάλθηκε", "Αποδεκτό", "Ο οδηγός ήρθε", "Καθ' οδόν"], chat: "Μηνύματα με {name}", empty: "Δεν υπάρχουν μηνύματα. Γράψτε στον οδηγό σας εδώ.",
-      quick: ["Είμαι εδώ", "Έρχομαι αμέσως", "Πού είστε;"], fail: "Δεν υπάρχει σύνδεση. Δοκιμάστε ξανά.", newMsg: "Νέο μήνυμα", price: "Τιμή" }
+      quick: ["Είμαι εδώ", "Έρχομαι αμέσως", "Πού είστε;"], fail: "Δεν υπάρχει σύνδεση. Δοκιμάστε ξανά.", locNote: "Αρκεί ένα πάτημα: ο οδηγός βλέπει τη θέση σας μέχρι το τέλος της διαδρομής και μετά η κοινοποίηση σταματά μόνη της.", locOn: "Κοινοποιείτε τη θέση σας μέχρι το τέλος της διαδρομής. Κρατήστε αυτή τη σελίδα ανοιχτή.", locWait: "Αναζήτηση της θέσης σας …", locStop: "Διακοπή κοινοποίησης", locNo: "Η τοποθεσία δεν επιτρέπεται. Ενεργοποιήστε την στις ρυθμίσεις του browser.", newMsg: "Νέο μήνυμα", price: "Τιμή" }
   };
   function lv() { return LV[lang] || LV.de; }
   // A message that did not go out is never lost silently: it goes back into the field.
@@ -136,24 +136,62 @@
     poll();
   }
 
-  /* The customer may share their position, so the driver finds them. Only after a tap, only while waiting. */
-  var sharing = false, watchId = null, lastSent = 0;
+  /* The customer may share their position, so the driver finds them. One tap, until the ride ends; then it stops
+     by itself, or earlier with "stop". A web page can only send while it is open and the screen is on. */
+  var SHARE = ["new", "accepted", "on_the_way", "arrived", "picked_up"];
+  var sharing = false, watchId = null, lastSent = 0, beat = null, wake = null;
+  function shareable() { return !!current && !current.follow && "geolocation" in navigator; }
+  function ping(p) {
+    if (watchId === null || !current) return;
+    if (!sharing) { sharing = true; paintShare(); }
+    if (Date.now() - lastSent < 8000) return;
+    lastSent = Date.now();
+    rpc("customer_ping", { p_token: current.token, p_lat: p.coords.latitude, p_lon: p.coords.longitude }).catch(function () {});
+  }
+  // Someone standing still triggers no GPS event, so a fresh position is asked for every 25 s.
+  function freshPing() {
+    if (watchId === null || document.hidden) return;
+    navigator.geolocation.getCurrentPosition(ping, function () {}, { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
+  }
+  function keepAwake() {
+    if (watchId === null || wake || document.hidden || !("wakeLock" in navigator)) return;
+    navigator.wakeLock.request("screen").then(function (w) {
+      if (watchId === null || wake) { w.release().catch(function () {}); return; }
+      wake = w;
+      w.addEventListener("release", function () { if (wake === w) wake = null; });
+    }, function () {});
+  }
+  function startSharing() {
+    if (!shareable() || watchId !== null) return;
+    store("t-share", current.token);
+    lastSent = 0;
+    watchId = navigator.geolocation.watchPosition(ping, function (e) {
+      // Only a refused permission ends sharing; a GPS gap passes by itself.
+      if (e.code === 1) { stopSharing(); toast(lv().locNo); paintShare(); }
+    }, { enableHighAccuracy: true, maximumAge: 5000 });
+    beat = setInterval(freshPing, 25000);
+    keepAwake();
+    paintShare();
+  }
   function stopSharing() {
     if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+    clearInterval(beat);
+    if (wake) { wake.release().catch(function () {}); wake = null; }
     watchId = null;
     sharing = false;
+    store("t-share", "");
   }
-  el("live-share").addEventListener("click", function () {
-    if (!current || watchId !== null || !("geolocation" in navigator)) return;
-    watchId = navigator.geolocation.watchPosition(function (p) {
-      sharing = true;
-      el("live-share").hidden = true;
-      el("live-shared").hidden = false;
-      if (Date.now() - lastSent < 8000) return;
-      lastSent = Date.now();
-      rpc("customer_ping", { p_token: current.token, p_lat: p.coords.latitude, p_lon: p.coords.longitude }).catch(function () {});
-    }, function () { stopSharing(); }, { enableHighAccuracy: true, maximumAge: 5000 });
-  });
+  function paintShare() {
+    var can = shareable() && !!last && SHARE.indexOf(last.status) >= 0, on = watchId !== null;
+    el("live-share").hidden = el("live-share-note").hidden = !can || on;
+    el("live-shared").hidden = el("live-unshare").hidden = !can || !on;
+    el("live-share-note").textContent = lv().locNote;
+    el("live-shared").textContent = sharing ? lv().locOn : lv().locWait;
+    el("live-unshare").textContent = lv().locStop;
+  }
+  el("live-share").addEventListener("click", startSharing);
+  el("live-unshare").addEventListener("click", function () { stopSharing(); paintShare(); });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { keepAwake(); freshPing(); } });
 
   /* Chat with the driver while the ride is on. */
   var chatAfter = 0, chatSeen = false;
@@ -321,10 +359,10 @@
     el("sent-wa").hidden = !(s.status === "expired" || s.status === "new" && later);
     el("live-call").hidden = !(s.status === "expired" || showDriver);
 
-    var waitingForCar = ["new", "accepted", "on_the_way", "arrived"].indexOf(s.status) >= 0;
-    el("live-share").hidden = !waitingForCar || sharing || !("geolocation" in navigator);
-    el("live-shared").hidden = !waitingForCar || !sharing;
-    if (!waitingForCar) stopSharing();
+    if (SHARE.indexOf(s.status) < 0) { if (watchId !== null || current && store("t-share") === current.token) stopSharing(); }
+    // Page reloaded or opened again during the ride: sharing goes on as the customer chose. Only after a real answer.
+    else if (last === s && watchId === null && shareable() && store("t-share") === current.token) startSharing();
+    paintShare();
 
     // The route as it is now (stops and destination can change during the ride) and its price.
     var showRoute = !!(s.from && s.to) && ["new", "accepted", "on_the_way", "arrived", "picked_up", "done"].indexOf(s.status) >= 0;

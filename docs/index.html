@@ -18,7 +18,7 @@
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/vendor/maplibre-gl.css" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="assets/vendor/maplibre-gl.css"></noscript>
-<link rel="stylesheet" href="styles.css?v=20261202b">
+<link rel="stylesheet" href="styles.css?v=20261202d">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("motion");if(matchMedia("(min-width: 860px)").matches)document.documentElement.classList.add("intro")}setTimeout(function(){if(!window.gsap)document.documentElement.classList.remove("motion")},3500);</script>
 <link rel="canonical" href="https://transfer-ride.github.io/">
 <meta property="og:type" content="website">
@@ -204,7 +204,9 @@
             <p class="small" id="notify-note"></p>
           </div>
           <button type="button" class="btn btn-small live-share" id="live-share" hidden><svg aria-hidden="true"><use href="#i-locate"/></svg><span data-i18n="shareLoc">Meinen Standort mit dem Fahrer teilen</span></button>
-          <p class="small live-shared" id="live-shared" hidden data-i18n="sharedLoc">Ihr Fahrer sieht, wo Sie gerade sind.</p>
+          <p class="small" id="live-share-note" hidden></p>
+          <p class="small live-shared" id="live-shared" hidden></p>
+          <button type="button" class="btn btn-small live-share" id="live-unshare" hidden></button>
           <div class="live-map" id="live-map" hidden></div>
           <div class="live-rate" id="live-rate" hidden>
             <div class="stars" role="group" aria-label="Sterne">
@@ -413,7 +415,7 @@
 <script src="site.js?v=20261202b"></script>
 <script src="classes.js?v=20261129a"></script>
 <script src="plan.js?v=20261129a"></script>
-<script src="live.js?v=20261202b"></script>
+<script src="live.js?v=20261202d"></script>
 <script src="account.js?v=20261202b"></script>
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>

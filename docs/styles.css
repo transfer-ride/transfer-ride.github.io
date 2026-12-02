@@ -373,6 +373,7 @@ body[data-licensed="true"] .when-unlicensed { display: none; }
 
 .live-share[hidden], .live-shared[hidden] { display: none; }
 .live-shared { color: var(--mint); margin: 0; }
+.card .live-shared { color: #0a7a3c; }
 
 /* Extras folded under the request button */
 .extras { border: 1px solid var(--line); border-radius: 14px; padding: 0 14px; }
@@ -410,7 +411,7 @@ body[data-licensed="true"] .when-unlicensed { display: none; }
 @media (max-width: 560px) { .form .pax { grid-template-columns: 1fr; } }
 
 /* Following someone else's ride: look only. */
-#sent.follow #live-share, #sent.follow #live-shared, #sent.follow #live-chat, #sent.follow #live-rate,
+#sent.follow #live-share, #sent.follow #live-share-note, #sent.follow #live-unshare, #sent.follow #live-shared, #sent.follow #live-chat, #sent.follow #live-rate,
 #sent.follow #live-cancel, #sent.follow #sent-new, #sent.follow #live-follow, #sent.follow .acct-save { display: none !important; }
 /* Small phones: one field per line, so labels never wrap beside each other. */
 @media (max-width: 480px) { .form { grid-template-columns: 1fr; } }
