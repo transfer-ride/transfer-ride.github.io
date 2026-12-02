@@ -321,6 +321,11 @@
     if ((s.status === "accepted" || s.status === "on_the_way") && s.eta_min != null) {
       sub = fill(t("wEta"), { n: Math.max(1, s.eta_min) });
     }
+    // The car is on the map only once the driver has set off (owner 02.12.2026).
+    if (s.status === "accepted") {
+      sub = (sub ? sub + " " : "") + ({ en: "As soon as the driver sets off, you see the car here on the map.",
+        el: "Μόλις ξεκινήσει ο οδηγός, θα βλέπετε εδώ το αυτοκίνητο στον χάρτη." }[lang] || "Sobald der Fahrer losfährt, sehen Sie das Fahrzeug hier auf der Karte.");
+    }
     el("live-title").textContent = title;
     el("live-sub").textContent = sub;
     box.setAttribute("data-status", s.status);
@@ -414,11 +419,24 @@
     }
   }
 
+  var mapAsked = false;
   function drawLive(s) {
     var mapBox = el("live-map");
     var want = s.driver && s.driver.lat != null && s.from && s.from.lat != null;
     mapBox.hidden = !want;
-    if (!want || !window.maplibregl) return;
+    if (!want) return;
+    if (!window.maplibregl) {
+      // The page loads the map library only when its big map scrolls into view; a ride opened from a link needs it now.
+      if (!mapAsked) {
+        mapAsked = true;
+        var lib = document.createElement("script");
+        lib.src = "assets/vendor/maplibre-gl.js";
+        lib.onload = function () { if (last) drawLive(last); };
+        lib.onerror = function () { mapAsked = false; lib.remove(); };
+        document.head.appendChild(lib);
+      }
+      return;
+    }
     var me = [s.from.lon, s.from.lat], car = [s.driver.lon, s.driver.lat];
     if (!liveMap) {
       liveMap = new maplibregl.Map({ container: mapBox, style: CONFIG.services.mapStyle, center: car, zoom: 13,
@@ -429,7 +447,12 @@
       var dot = document.createElement("div");
       dot.className = "live-car";
       driverMarker = new maplibregl.Marker({ element: dot }).setLngLat(car).addTo(liveMap);
-      liveMap.on("load", function () { fit(me, car); });
+      liveMap.on("load", function () {
+        // The credits start folded (the i opens them), else they cover the customer's pin on a phone.
+        var credits = mapBox.querySelector(".maplibregl-ctrl-attrib");
+        if (credits) { credits.classList.remove("maplibregl-compact-show"); credits.removeAttribute("open"); }
+        fit(me, car);
+      });
     } else {
       driverMarker.setLngLat(car);
       fit(me, car);
