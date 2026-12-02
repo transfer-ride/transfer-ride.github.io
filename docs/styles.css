@@ -253,6 +253,7 @@ body[data-licensed="true"] .when-unlicensed { display: none; }
 .legal { padding-block: 40px 60px; }
 .legal .back { display: inline-block; padding-block: 12px; margin-bottom: 20px; }
 .legal h1 { margin: 0 0 24px; font-size: clamp(32px, 6vw, 48px); line-height: 1.05; font-weight: 800; font-stretch: 112%; }
+@media (max-width: 360px) { .legal h1 { font-size: 27px; } }
 .legal h2 { margin: 32px 0 8px; font-size: 20px; }
 .legal p, .legal li { max-width: 38em; }
 
@@ -443,7 +444,7 @@ body[data-licensed="true"] .when-unlicensed { display: none; }
 .card { --fg: #000; --muted: #5e5e5e; --line: #e4e4e4; --panel: #f3f3f3; --mint-soft: #eaf8f0;
   color: #000; background: #fff; border-color: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: 0 30px 80px rgba(0, 0, 0, .45); }
 .card .form input, .card .form select { background: #f3f3f3; border-color: #f3f3f3; color: #000; }
-.card .form input::placeholder { color: #7a7a7a; }
+.card .form input::placeholder { color: #6a6a6a; }
 .card .form input:focus-visible, .card .form select:focus-visible { outline-color: #000; border-color: #000; background: #fff; }
 .card .route-box { background: #f3f3f3; border-color: #f3f3f3; }
 .card .route-box::before { background: #000; opacity: 1; }

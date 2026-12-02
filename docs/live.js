@@ -47,16 +47,20 @@
   // Words for the ride view that only this file uses.
   var LV = {
     de: { steps: ["Gesendet", "Angenommen", "Fahrer da", "Unterwegs"], chat: "Nachrichten mit {name}", empty: "Noch keine Nachrichten. Schreiben Sie Ihrem Fahrer hier.",
-      quick: ["Ich bin da", "Ich komme gleich", "Wo sind Sie?"], newMsg: "Neue Nachricht", price: "Preis" },
+      quick: ["Ich bin da", "Ich komme gleich", "Wo sind Sie?"], fail: "Keine Verbindung. Bitte noch einmal versuchen.", newMsg: "Neue Nachricht", price: "Preis" },
     en: { steps: ["Sent", "Accepted", "Driver here", "On the way"], chat: "Messages with {name}", empty: "No messages yet. Write to your driver here.",
-      quick: ["I'm here", "Coming now", "Where are you?"], newMsg: "New message", price: "Price" },
+      quick: ["I'm here", "Coming now", "Where are you?"], fail: "No connection. Please try again.", newMsg: "New message", price: "Price" },
     el: { steps: ["Στάλθηκε", "Αποδεκτό", "Ο οδηγός ήρθε", "Καθ' οδόν"], chat: "Μηνύματα με {name}", empty: "Δεν υπάρχουν μηνύματα. Γράψτε στον οδηγό σας εδώ.",
-      quick: ["Είμαι εδώ", "Έρχομαι αμέσως", "Πού είστε;"], newMsg: "Νέο μήνυμα", price: "Τιμή" }
+      quick: ["Είμαι εδώ", "Έρχομαι αμέσως", "Πού είστε;"], fail: "Δεν υπάρχει σύνδεση. Δοκιμάστε ξανά.", newMsg: "Νέο μήνυμα", price: "Τιμή" }
   };
   function lv() { return LV[lang] || LV.de; }
-  function sendChat(body) {
+  // A message that did not go out is never lost silently: it goes back into the field.
+  function sendChat(body, typed) {
     if (!current || !body) return;
-    rpc("chat_send", { p_token: current.token, p_body: body }).then(chatPoll, function () {});
+    rpc("chat_send", { p_token: current.token, p_body: body }).then(chatPoll, function () {
+      toast(lv().fail);
+      if (typed && !el("chat-in").value) el("chat-in").value = body;
+    });
   }
   el("chat-quick").addEventListener("click", function (e) {
     var b = e.target.closest("button");
@@ -140,7 +144,7 @@
     sharing = false;
   }
   el("live-share").addEventListener("click", function () {
-    if (!current || !("geolocation" in navigator)) return;
+    if (!current || watchId !== null || !("geolocation" in navigator)) return;
     watchId = navigator.geolocation.watchPosition(function (p) {
       sharing = true;
       el("live-share").hidden = true;
@@ -182,8 +186,12 @@
   }
   function chatPoll() {
     if (!current) return;
-    rpc("chat_list", { p_token: current.token, p_after: chatAfter }).then(function (list) {
+    var token = current.token;
+    rpc("chat_list", { p_token: token, p_after: chatAfter }).then(function (list) {
+      if (!current || current.token !== token) return;
       list.forEach(function (m) {
+        // Two refreshes can overlap (right after sending): each message shows once.
+        if (m.id <= chatAfter) return;
         chatAfter = Math.max(chatAfter, m.id);
         var p = document.createElement("p");
         p.className = "msg " + (m.sender === "customer" ? "me" : "them");
@@ -207,7 +215,7 @@
     var body = el("chat-in").value.trim();
     if (!body || !current) return;
     el("chat-in").value = "";
-    rpc("chat_send", { p_token: current.token, p_body: body }).then(chatPoll, function () {});
+    sendChat(body, true);
   });
 
   function close() {
@@ -231,7 +239,10 @@
     if (!current) return;
     // A tab in the background checks only every 30 s; it catches up as soon as it is shown again.
     if (document.hidden) { timer = setTimeout(poll, 30000); return; }
-    rpc("booking_status", { p_token: current.token }).then(function (s) {
+    var token = current.token;
+    rpc("booking_status", { p_token: token }).then(function (s) {
+      // The customer closed this ride while the answer was on its way.
+      if (!current || current.token !== token) return;
       last = s;
       render(s);
       if (["done", "cancelled", "expired", "rejected"].indexOf(s.status) < 0) timer = setTimeout(poll, POLL_MS);
@@ -409,12 +420,12 @@
     rpc("rate_ride", { p_token: current.token, p_stars: stars, p_comment: el("live-comment").value }).then(function () {
       last.rated = true;
       render(last);
-    }, function () { el("live-rate-send").disabled = false; });
+    }, function () { el("live-rate-send").disabled = false; toast(lv().fail); });
   });
 
   el("live-cancel").addEventListener("click", function () {
     if (!current || !confirm(t("wCancelAsk"))) return;
-    rpc("cancel_booking", { p_token: current.token }).then(poll, poll).then(toTop);
+    rpc("cancel_booking", { p_token: current.token }).then(poll, function () { toast(lv().fail); poll(); }).then(toTop);
   });
   el("sent-new").addEventListener("click", function () { close(); toTop(); });
 

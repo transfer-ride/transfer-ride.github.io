@@ -444,7 +444,7 @@ function toast(message) {
   t.textContent = message;
   t.classList.add("on");
   clearTimeout(toast.timer);
-  toast.timer = setTimeout(function () { t.classList.remove("on"); }, 1800);
+  toast.timer = setTimeout(function () { t.classList.remove("on"); }, message.length > 24 ? 4000 : 1800);
 }
 
 function copy(text) {
@@ -565,7 +565,7 @@ function printOffer() {
   var t = TEXT[lang];
   var now = new Date();
   var pad = function (n) { return String(n).padStart(2, "0"); };
-  var no = "K-" + now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) + "-" + pad(now.getHours()) + pad(now.getMinutes());
+  var no = "T-" + now.getFullYear() + pad(now.getMonth() + 1) + pad(now.getDate()) + "-" + pad(now.getHours()) + pad(now.getMinutes());
   var later = form.mode.value === "later";
   var fare = priceFor(trip), park = parkingCost(), fl = flightCode();
   var rows = [
@@ -696,8 +696,9 @@ if ("IntersectionObserver" in window) {
 function departure() {
   if (form.mode.value !== "later") return null;
   if (!form.date.value || !form.time.value) return null;
-  var when = new Date(form.date.value + "T" + form.time.value + ":00");
-  return when.getTime() > Date.now() + 120000 ? form.date.value + "T" + form.time.value + ":00" : null;
+  // Stuttgart time, also when the visitor's phone is in another time zone.
+  var soon = berlinClock(Date.now() + 120000);
+  return form.date.value + "T" + form.time.value > soon.date + "T" + soon.time ? form.date.value + "T" + form.time.value + ":00" : null;
 }
 
 /* Stops between pick-up and destination: keys "stop1", "stop2", … in driving order (at most 5). */

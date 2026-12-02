@@ -44,8 +44,8 @@
     link.type = "button";
     var panel = el("div", "acct-panel");
     panel.hidden = true;
-    var ph = el("input"); ph.type = "tel"; ph.autocomplete = "tel"; ph.placeholder = t("phone");
-    var pin = el("input"); pin.inputMode = "numeric"; pin.maxLength = 4; pin.placeholder = t("code"); pin.autocomplete = "one-time-code";
+    var ph = el("input"); ph.type = "tel"; ph.autocomplete = "tel"; ph.placeholder = t("phone"); ph.setAttribute("aria-label", t("phone"));
+    var pin = el("input"); pin.inputMode = "numeric"; pin.maxLength = 4; pin.placeholder = t("code"); pin.setAttribute("aria-label", t("code")); pin.autocomplete = "one-time-code";
     var go = el("button", "btn btn-small", t("signIn")); go.type = "button";
     var msg = el("p", "small acct-msg");
     panel.append(ph, pin, go, msg);
@@ -113,7 +113,7 @@
   sent.insertBefore(offer, document.getElementById("live-map"));
   function renderOffer() {
     offer.textContent = "";
-    var pin = el("input"); pin.inputMode = "numeric"; pin.maxLength = 4; pin.placeholder = t("code"); pin.autocomplete = "new-password";
+    var pin = el("input"); pin.inputMode = "numeric"; pin.maxLength = 4; pin.placeholder = t("code"); pin.setAttribute("aria-label", t("code")); pin.autocomplete = "new-password";
     var go = el("button", "btn btn-small", t("save")); go.type = "button";
     var msg = el("p", "small acct-msg");
     var row = el("div", "acct-panel"); row.append(pin, go);
