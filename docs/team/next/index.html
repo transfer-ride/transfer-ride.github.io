@@ -47,13 +47,13 @@
    during the intro froze the dot (owner 30.11.2026). Reduced motion or a hidden intro start it at once. */
 window.__boot = Date.now();
 /* Download only (no parsing: Safari compiles a modulepreload on the main thread, which froze the dot); the import below then reads it from the cache. */
-try { fetch("app-DSDEFMIT.js", { priority: "low", credentials: "same-origin" }).catch(function () {}); } catch (e) {}
+try { fetch("app-FPWGBHDG.js", { priority: "low", credentials: "same-origin" }).catch(function () {}); } catch (e) {}
 /* The motion starts only once the phone really draws frames (two animation frames after the page shows): opening
    from the iPhone home screen, iOS shows the page late and the first second of motion was lost (owner 30.11.2026).
    The app itself starts 1.64 s after the motion began (after the dot has landed); reduced motion starts it at once. */
 (function () {
   var started = false;
-  var run = function () { import("./app-DSDEFMIT.js").catch(function () { var s = document.createElement("script"); s.type = "module"; s.src = "app-DSDEFMIT.js"; document.body.appendChild(s); }); };
+  var run = function () { import("./app-FPWGBHDG.js").catch(function () { var s = document.createElement("script"); s.type = "module"; s.src = "app-FPWGBHDG.js"; document.body.appendChild(s); }); };
   var calm = false; try { calm = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
   var begin = function () { if (started) return; started = true; var i = document.getElementById("intro"); if (i) i.classList.add("go"); window.__boot = Date.now(); if (calm) run(); else setTimeout(run, 1640); };
   /* Not before the phone draws steadily (6 frames in a row without a gap) and, opened from the iPhone home screen, not before iOS has finished its own opening (0.3 s). */

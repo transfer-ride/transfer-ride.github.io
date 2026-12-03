@@ -1,10 +1,10 @@
 {
- "versionCode": 118,
- "versionName": "4.10",
- "sha256": "30e39397917e4ddabbd2a173d737e3c8d87a372b0c5d02fc068d9db62c009a2c",
- "url": "https://transfer-ride.github.io/driver/transfer-fahrer-118.apk",
- "notes": "Die ganze Fahrt geht jetzt vom Autobildschirm: Anfrage, Navigation, Ankunft, Einsteigen, Ende mit Betrag. Tasten als Wörter, helle Ringe, Radar grün/rot, An/Aus im Auto. Das Handy sperrt sich im Auto nicht mehr von selbst.",
- "notes_de": "Die ganze Fahrt geht jetzt vom Autobildschirm: Anfrage, Navigation, Ankunft, Einsteigen, Ende mit Betrag. Tasten als Wörter, helle Ringe, Radar grün/rot, An/Aus im Auto. Das Handy sperrt sich im Auto nicht mehr von selbst.",
- "notes_en": "The whole ride now works from the car screen: request, directions, arrival, pick-up, end with the amount. Buttons as words, light rings, green/red radar, on/off in the car. The phone no longer locks by itself in the car.",
- "notes_el": "Όλη η διαδρομή γίνεται πλέον από την οθόνη του αυτοκινήτου: κλήση, πλοήγηση, άφιξη, επιβίβαση, τέλος με ποσό. Κουμπιά με λέξεις, φωτεινά δαχτυλίδια, ραντάρ πράσινο/κόκκινο, On/Off στο αυτοκίνητο. Το κινητό δεν κλειδώνει πια μόνο του στο αυτοκίνητο."
+ "versionCode": 121,
+ "versionName": "4.13",
+ "sha256": "760265f7abac49344d1344a29ec64f06909239c5e3a572dc0d31195f8d170ad2",
+ "url": "https://transfer-ride.github.io/driver/transfer-fahrer-121.apk",
+ "notes": "Offline kommen neue Anfragen jetzt als normale Benachrichtigung (ohne lauten Ton). Offline bleibt, bis du es selbst änderst. Neue Start-Animation.",
+ "notes_de": "Offline kommen neue Anfragen jetzt als normale Benachrichtigung (ohne lauten Ton). Offline bleibt, bis du es selbst änderst. Neue Start-Animation.",
+ "notes_en": "Offline, new requests now come as an ordinary notification (no loud sound). Offline stays until you change it. New opening animation.",
+ "notes_el": "Offline τα νέα αιτήματα έρχονται σαν απλή ειδοποίηση (χωρίς δυνατό ήχο). Το offline μένει μέχρι να το αλλάξεις εσύ. Νέα κίνηση στο άνοιγμα."
 }
