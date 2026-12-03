@@ -1,10 +1,10 @@
 {
- "versionCode": 121,
- "versionName": "4.13",
- "sha256": "760265f7abac49344d1344a29ec64f06909239c5e3a572dc0d31195f8d170ad2",
- "url": "https://transfer-ride.github.io/driver/transfer-fahrer-121.apk",
- "notes": "Offline kommen neue Anfragen jetzt als normale Benachrichtigung (ohne lauten Ton). Offline bleibt, bis du es selbst änderst. Neue Start-Animation.",
- "notes_de": "Offline kommen neue Anfragen jetzt als normale Benachrichtigung (ohne lauten Ton). Offline bleibt, bis du es selbst änderst. Neue Start-Animation.",
- "notes_en": "Offline, new requests now come as an ordinary notification (no loud sound). Offline stays until you change it. New opening animation.",
- "notes_el": "Offline τα νέα αιτήματα έρχονται σαν απλή ειδοποίηση (χωρίς δυνατό ήχο). Το offline μένει μέχρι να το αλλάξεις εσύ. Νέα κίνηση στο άνοιγμα."
+ "versionCode": 124,
+ "versionName": "4.16",
+ "sha256": "c0a4cd4075b56d2297b2236a2fe3de4cc2a5f1e79b44cc53942bf04893132b93",
+ "url": "https://transfer-ride.github.io/driver/transfer-fahrer-124.apk",
+ "notes": "Anfragen: grün = JETZT, blau = SPÄTER. Kleinere Karte, Zurück-Knopf überall, Stornieren ganz unten.",
+ "notes_de": "Anfragen: grün = JETZT, blau = SPÄTER. Kleinere Karte, Zurück-Knopf überall, Stornieren ganz unten.",
+ "notes_en": "Requests: green = NOW, blue = LATER. Smaller card, Back button everywhere, cancel at the bottom.",
+ "notes_el": "Αιτήματα: πράσινο = ΤΩΡΑ, μπλε = ΜΕΤΑ. Μικρότερη κάρτα, κουμπί Πίσω παντού, ακύρωση τέρμα κάτω."
 }
