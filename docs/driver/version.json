@@ -1,10 +1,10 @@
 {
- "versionCode": 124,
- "versionName": "4.16",
- "sha256": "c0a4cd4075b56d2297b2236a2fe3de4cc2a5f1e79b44cc53942bf04893132b93",
- "url": "https://transfer-ride.github.io/driver/transfer-fahrer-124.apk",
- "notes": "Anfragen: grün = JETZT, blau = SPÄTER. Kleinere Karte, Zurück-Knopf überall, Stornieren ganz unten.",
- "notes_de": "Anfragen: grün = JETZT, blau = SPÄTER. Kleinere Karte, Zurück-Knopf überall, Stornieren ganz unten.",
- "notes_en": "Requests: green = NOW, blue = LATER. Smaller card, Back button everywhere, cancel at the bottom.",
- "notes_el": "Αιτήματα: πράσινο = ΤΩΡΑ, μπλε = ΜΕΤΑ. Μικρότερη κάρτα, κουμπί Πίσω παντού, ακύρωση τέρμα κάτω."
+ "versionCode": 125,
+ "versionName": "4.17",
+ "sha256": "e3734ba1bb066f377e5c8ab25e770b41dfd91009bf7c016ea61655654854ea50",
+ "url": "https://transfer-ride.github.io/driver/transfer-fahrer-125.apk",
+ "notes": "Im Auto: Bildschirm wird am Ladekabel nicht mehr schwarz",
+ "notes_de": "Im Auto: Bildschirm wird am Ladekabel nicht mehr schwarz",
+ "notes_en": "In the car: the screen no longer goes black while on the charging cable",
+ "notes_el": "Στο αυτοκίνητο: η οθόνη δεν μαυρίζει πια όταν το κινητό είναι στο καλώδιο"
 }
